@@ -656,8 +656,9 @@ aside li {
 }
 
 .home-screen .snow {
-    z-index: 3;
-    overflow: hidden
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
 }
 
 .home-screen .snow span {
@@ -927,8 +928,10 @@ aside li {
 }
 
 .home-screen .snow span {
-    top: -45px;
-    animation-name: driftingSnow
+    top: -60px;
+    animation-name: driftingSnow;
+    animation-duration: 5s !important;
+    scale: 1.5;
 }
 
 .home-screen .gift-art {
