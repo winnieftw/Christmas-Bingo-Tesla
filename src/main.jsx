@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { items, remaining, pick, validHistory } from "./game.mjs";
 import "./style.css";
+import HowToPlay from "./components/HowToPlay.jsx";
 const KEY = "tesla-bingo-v1";
 function load() {
     try {
@@ -552,7 +553,14 @@ function App() {
                     ))}
                 </div>
             )}
-            {modal && (
+            {modal === "rules" && (
+                <HowToPlay
+                    inGame={screen === "game"}
+                    onClose={() => setModal("")}
+                    onPlay={() => { setModal(""); setScreen("game"); }}
+                />
+            )}
+            {modal && modal !== "rules" && (
                 <div className="overlay" onClick={() => setModal("")}>
                     <section
                         role="dialog"
@@ -574,33 +582,7 @@ function App() {
                         >
                             ×
                         </button>
-                        {modal === "rules" ? (
-                            <>
-                                <h2>
-                                    HOW <em>to play</em>
-                                </h2>
-                                <p>
-                                    Give each guest one 4×4 card. The organizer
-                                    pulls the lever to reveal a Christmas item.
-                                </p>
-                                <p>
-                                    If the item matches your card, place a
-                                    sticker on that square.
-                                </p>
-                                <p>
-                                    Complete any four squares in a horizontal,
-                                    vertical or diagonal line and shout BINGO!
-                                </p>
-                                <p>
-                                    Verify the card ID and all four squares
-                                    against the called-items record. Multiple
-                                    valid winners can tie.
-                                </p>
-                                <button onClick={() => setModal("")}>
-                                    Back
-                                </button>
-                            </>
-                        ) : modal === "reset" ? (
+                        {modal === "reset" ? (
                             <>
                                 <h2>Start a new game?</h2>
                                 <p>This clears all called items.</p>
