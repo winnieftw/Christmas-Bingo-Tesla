@@ -179,6 +179,29 @@ function HolidayDecor() {
                         style={{ animationDelay: `${i * 0.24}s` }}
                     />
                 ))}
+                {/* Presents in front of the Christmas tree */}
+                {[
+                    [18, 267, 62, 60, "#b91f32", "#f3d8b5"],
+                    [88, 280, 76, 47, "#286044", "#f5b7b2"],
+                    [174, 289, 55, 38, "#e9c88d", "#b91f32"],
+                ].map(([x, y, w, h, c, r], i) => (
+                    <g
+                        key={`tree-gift-${i}`}
+                        className="gift"
+                        style={{ animationDelay: `${i * 0.3}s` }}
+                    >
+                        <rect x={x} y={y} width={w} height={h} rx="2" fill={c} />
+                        <path
+                            d={`M${x + w / 2} ${y}v${h}M${x} ${y + h * 0.32}h${w}`}
+                            stroke={r}
+                            strokeWidth="9"
+                        />
+                        <path
+                            d={`M${x + w / 2} ${y}q-28 -23 -23 -6q5 10 23 6q28 -23 23 -6q-5 10 -23 6`}
+                            fill={r}
+                        />
+                    </g>
+                ))}
             </svg>
             <svg
                 className="gift-art"
