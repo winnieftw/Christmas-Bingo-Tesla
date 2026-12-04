@@ -303,7 +303,7 @@ function App() {
         [modal, setModal] = useState(""),
         [busy, setBusy] = useState(false),
         [reel, setReel] = useState([]),
-        [celebrate, setCelebrate] = useState(0),
+        [celebrate, setCelebrate] = useState(null),
         [sound, setSound] = useState(false),
         [warning, setWarning] = useState("");
     const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
@@ -360,7 +360,7 @@ function App() {
         }
         strip.push(winner);
         lock.current = true;
-        setCelebrate(0);
+        setCelebrate(null);
         setReel(strip);
         setBusy(true);
         const start = performance.now();
@@ -487,7 +487,12 @@ function App() {
                 </section>
             </div>
             {warning && <p role="status">{warning}</p>}
-            {celebrate && <Celebration key={celebrate.id + celebrate.type} type={celebrate.type} />}
+            {celebrate ? (
+                <Celebration
+                    key={celebrate.id + celebrate.type}
+                    type={celebrate.type}
+                />
+            ) : null}
             {modal === "rules" && (
                 <HowToPlay
                     inGame={screen === "game"}
