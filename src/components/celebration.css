@@ -1,0 +1,4 @@
+.celebration-canvas {position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:8;}
+.celebration-item {z-index:4;}
+.celebration-bingo {z-index:12;}
+@media(prefers-reduced-motion:reduce){.celebration-canvas{display:none}}

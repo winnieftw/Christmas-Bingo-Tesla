@@ -5,6 +5,7 @@ import "./style.css";
 import SlotMachine from "./components/SlotMachine.jsx";
 import HowToPlay from "./components/HowToPlay.jsx";
 import "./stage-transition.css";
+import Celebration from "./components/Celebration.jsx";
 const KEY = "tesla-bingo-v1";
 function load() {
     try {
@@ -275,7 +276,7 @@ function App() {
         [screen, setScreen] = useState("home"),
         [modal, setModal] = useState(""),
         [busy, setBusy] = useState(false),
-        [preview, setPreview] = useState(null),
+        [reel, setReel] = useState([]),
         [celebrate, setCelebrate] = useState(0),
         [sound, setSound] = useState(false),
         [warning, setWarning] = useState("");
@@ -284,7 +285,7 @@ function App() {
         audio = useRef(null),
         history = useRef(called);
     const last = items[called.at(-1)],
-        current = busy ? preview : last,
+        current = last,
         pool = remaining(called);
     useEffect(() => () => clearTimeout(timer.current), []);
     function save(next) {
@@ -317,35 +318,44 @@ function App() {
     }
     function spin() {
         if (lock.current || !remaining(history.current).length) return;
+        const before = history.current.slice();
+        const available = remaining(before);
+        const winner = pick(before);
+        const steps = 24;
+        const strip = [items[before.at(-1)] ?? { icon: "🎁", name: "Ready to play!" }];
+        for (let i = 1; i < steps; i++) {
+            strip.push(available[Math.floor(Math.random() * available.length)]);
+        }
+        strip.push(winner);
         lock.current = true;
-        setBusy(true);
         setCelebrate(0);
-        const before = history.current.slice(),
-            available = remaining(before),
-            winner = pick(before),
-            start = performance.now();
-        tone();
+        setReel(strip);
+        setBusy(true);
+        const start = performance.now();
+        tone(220, .12);
+        // Tick schedule follows the same easing curve as the visual reel.
+        let tickIndex = 1;
         function tick() {
-            const p = (performance.now() - start) / 3000;
-            if (p >= 1) {
+            const elapsed = performance.now() - start;
+            if (elapsed >= 3000) {
                 save([...before, winner.id]);
-                setPreview(null);
                 setBusy(false);
+                setReel([]);
                 lock.current = false;
-                setCelebrate(Date.now());
-                tone(880, 0.4);
+                setCelebrate({ type: "item", id: Date.now() });
+                tone(880, .35);
                 return;
             }
-            setPreview(available[Math.floor(Math.random() * available.length)]);
-            tone(300 + Math.random() * 250, 0.045);
-            timer.current = setTimeout(tick, 55 + Math.pow(p, 3) * 290);
+            tone(320 + Math.random() * 150, .045);
+            const next = 3000 * (1 - Math.pow(1 - Math.min(tickIndex++ / steps, 1), 1 / 3));
+            timer.current = setTimeout(tick, Math.max(10, next - elapsed));
         }
         tick();
     }
     function reset() {
         if (lock.current) return;
         save([]);
-        setPreview(null);
+        setReel([]);
         setCelebrate(0);
         setModal("");
     }
@@ -423,45 +433,26 @@ function App() {
                         >
                             ← Home
                         </button>
-                        <button
-                            onClick={() => setModal("rules")}
-                            disabled={busy}
-                        >
-                            How to play
-                        </button>
+                        <button className="mobile-rules" onClick={() => setModal("rules")} disabled={busy}>How to play</button>
                         <button onClick={() => setSound(!sound)}>
                             {sound ? "🔊 Sound on" : "🔇 Sound off"}
                         </button>
                     </div>
                     <SlotMachine
                         current={current}
+                        reel={reel}
                         busy={busy}
                         called={called}
                         pool={pool}
                         items={items}
                         spin={spin}
-                        onBingo={() => { setModal("winner"); setCelebrate(Date.now()); }}
+                        onBingo={() => { setModal("winner"); setCelebrate({ type: "bingo", id: Date.now() }); }}
                         onReset={() => setModal("reset")}
                     />
                 </section>
             </div>
             {warning && <p role="status">{warning}</p>}
-            {celebrate > 0 && (
-                <div className="confetti" key={celebrate} aria-hidden="true">
-                    {Array.from({ length: 48 }, (_, i) => (
-                        <b
-                            key={i}
-                            style={{
-                                left: `${(i * 37) % 100}%`,
-                                background: ["#be2034", "#d1a54b", "#246444"][
-                                    i % 3
-                                ],
-                                animationDelay: `${(i % 8) * 0.05}s`,
-                            }}
-                        />
-                    ))}
-                </div>
-            )}
+            {celebrate && <Celebration key={celebrate.id + celebrate.type} type={celebrate.type} />}
             {modal === "rules" && (
                 <HowToPlay
                     inGame={screen === "game"}
