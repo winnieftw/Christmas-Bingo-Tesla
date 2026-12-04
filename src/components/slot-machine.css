@@ -1,84 +1,689 @@
 /* Phase 4 — scoped to the game screen. Home and rules styles stay intact. */
-.game-screen {height:100svh; min-height:560px; display:flex; flex-direction:column; padding:clamp(10px,2vh,22px) 4vw; background:radial-gradient(ellipse at 45% 38%,#fff8e7,#e7dfce); isolation:isolate;}
-.game-screen > .snow {z-index:-1;}
-.game-screen > .title-group {flex:none;}
-.game-screen h1 {font-size:clamp(36px,7vw,9vh); margin:8px 0 0; line-height:.9;}
-.game-screen .script {font-family:'Snell Roundhand','Brush Script MT','Segoe Script',cursive; font-size:clamp(32px,5vw,6vh); line-height:.9; margin:0; transform:rotate(-5deg);}
-.game-screen > .game {flex:1;min-height:0;display:flex;flex-direction:column;}
-.game-screen .toolbar {flex:none;margin:7px 0 12px;}
-.slot-stage {flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,4vw,65px);width:min(100%,1250px);margin:0 auto;align-items:stretch;}
-.slot-left {min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-right:clamp(42px,5vw,75px);}
-.slot-cabinet {position:relative; isolation:isolate; width:100%; max-width:570px; margin:0 auto; padding:clamp(12px,2.5vh,28px);border:5px solid #7a1824;border-radius:48px 48px 24px 24px;background:linear-gradient(115deg,#8c1425,#d3313d 35%,#b51c30 65%,#771724);box-shadow:inset 0 0 0 3px #e0a44c,inset 0 0 0 6px #932029,0 8px 0 #6c1921,0 15px 28px #46251e35;color:#fff2cc;}
-.slot-crown {position:relative;z-index:1;display:grid;gap:4px;text-shadow:0 2px #611320;margin:0 0 10px;}
-.slot-crown span {font-size:clamp(9px,1vw,13px);letter-spacing:.17em;font-weight:800;}
-.slot-crown strong {font:900 clamp(21px,3.2vw,39px)/1 Georgia,serif;letter-spacing:-.025em;}
-.slot-frame {position:relative;z-index:1;padding:clamp(9px,1.5vh,17px);border:3px solid #7c4b24;border-radius:20px;background:linear-gradient(135deg,#f8e7b6,#c99948 50%,#ffe6a6);box-shadow:inset 0 0 0 2px #fff2c5,0 4px 8px #55152255;color:#503121;}
-.slot-label {font-size:clamp(9px,1vw,12px);font-weight:900;letter-spacing:.12em;margin-bottom:7px;}
-.slot-window {height:clamp(130px,26vh,310px);position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse,#fffdf3,#e7d9bc);border:5px solid #81552c;border-radius:12px;box-shadow:inset 0 6px 15px #4b2c293b,inset 0 -6px 15px #4b2c293b;}
-.slot-window::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#5c412327,transparent 20%,transparent 80%,#5c412327);}
-.slot-item {display:grid;justify-items:center;align-content:center;gap:6px;width:100%;height:100%;padding:8px 22px;color:#253e30;}
-.slot-icon {font-size:clamp(56px,12vh,125px);line-height:1.05;}
-.slot-item strong {font-size:clamp(17px,3.2vh,34px);line-height:1.05;}
-.slot-moving {animation:slotScroll .16s linear infinite;filter:blur(1.4px);}
-.slot-landed {animation:slotLand .65s cubic-bezier(.18,.9,.3,1.2) both;}
-.slot-guide {position:absolute;top:50%;transform:translateY(-50%);color:#b72335;z-index:2;font-size:18px;}
-.slot-guide.left {left:4px}.slot-guide.right {right:4px}
-.slot-pull {display:block;width:100%;margin:10px 0 5px;background:linear-gradient(#265747,#132e2e);border:2px solid #f8db8e;color:#fff2ca;font-weight:900;letter-spacing:.08em;box-shadow:0 4px #102020;font-size:clamp(13px,1.5vw,19px);padding:9px;}
-.slot-pull:hover:not(:disabled) {background:#34705b;transform:translateY(-2px);}
-.slot-caption {font-size:11px;}
-.slot-lights {position:absolute;inset:3px;pointer-events:none;z-index:0;}
-.slot-lights i {position:absolute;width:clamp(5px,.7vw,10px);aspect-ratio:1;background:#fff4b4;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 7px #ffd05c;animation:slotGlow 1.7s calc(var(--i)*-.08s) infinite;}
-.slot-active .slot-lights i {animation-duration:.45s;}
-.slot-revealed .slot-window {animation:slotFlash .8s ease-out;}
-.slot-lever-mount {position:absolute;right:-32px;top:59%;width:38px;height:50px;border-radius:8px;background:linear-gradient(90deg,#5d534a,#e6d8ba,#756552);border:3px solid #82572d;z-index:2;}
-.slot-lever {position:absolute;left:0;bottom:15px;width:56px;height:clamp(90px,17vh,170px);background:none;border:0;padding:0;transform-origin:17px 95%;transition:transform .35s;}
-.slot-lever:disabled {opacity:1;}
-.slot-lever:hover:not(:disabled) {transform:rotate(9deg);}
-.slot-pulled {animation:slotLever .65s cubic-bezier(.2,.7,.3,1) both;}
-.slot-rod {position:absolute;left:12px;bottom:0;width:14px;height:calc(100% - 20px);border-radius:7px;background:linear-gradient(90deg,#5b5a58,#d4d2cd 38%,#fff 52%,#82796d 80%);box-shadow:2px 1px 5px #0004;}
-.slot-knob {position:absolute;left:0;top:0;width:40px;height:40px;border:2px solid #791525;border-radius:50%;background:radial-gradient(circle at 29% 22%,#ffb2a2,#d92f40 38%,#851322 85%);box-shadow:2px 5px 6px #0004;}
-.slot-base {font-size:14px;letter-spacing:.35em;margin-top:9px;color:#f8da88;}
-.slot-counter {display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;margin:16px 0 5px;white-space:nowrap;}
-.slot-counter progress {width:35%;height:10px;}
-.slot-actions {display:flex;justify-content:center;gap:10px;margin-top:4px;}
-.slot-actions button {padding:8px 16px;}
-.slot-bingo {background:#b82034;color:#fff7de;border-color:#8a1527;}
-.slot-history {min-height:0;display:flex;flex-direction:column;align-self:stretch;padding:0;overflow:hidden;background:#faf2df;border:2px solid #d4bb8b;box-shadow:0 5px 16px #614c2220;}
-.slot-history-heading {flex:none;background:#284f3b;color:#fff3d5;padding:14px 15px;text-align:center;}
-.slot-history-heading span {font-size:10px;letter-spacing:.17em;}
-.slot-history-heading h2 {font:700 clamp(24px,3vw,36px)/1 Georgia,serif;margin:4px 0 6px;}
-.slot-history-heading p {font-size:12px;margin:0;}
-.slot-history-grid {min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:7px;padding:10px;flex:1;}
-.slot-history-item {position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:70px;background:#fffaf0;border:1px solid #dccbad;border-radius:8px;padding:8px 3px;text-align:center;}
-.slot-history-item small {position:absolute;top:4px;left:5px;font-size:9px;color:#806b50;}
-.slot-history-item span {font-size:clamp(22px,3.8vh,38px);}
-.slot-history-item strong {font-size:clamp(10px,1vw,13px);line-height:1.1;}
-.slot-new {border:2px solid #bd2032;background:#fff0ca;animation:slotLand .5s both;}
-.slot-empty {grid-column:1/-1;text-align:center;padding:25px 0;font-size:40px;color:#28543e;}
-.slot-empty p {font-size:14px;}
-@keyframes slotGlow {0%,100%{opacity:1;box-shadow:0 0 12px #ffde78}50%{opacity:.55;box-shadow:0 0 3px #ffde78}}
-@keyframes slotScroll {from{transform:translateY(-28%)}to{transform:translateY(28%)}}
-@keyframes slotLand {from{transform:scale(.75);opacity:.6}to{transform:scale(1);opacity:1}}
-@keyframes slotFlash {0%,100%{box-shadow:inset 0 0 16px #4b2c293b}40%{box-shadow:inset 0 0 35px #ffdb69,0 0 22px #ffe4a0}}
-@keyframes slotLever {0%,100%{transform:rotate(0)}35%{transform:rotate(42deg) scaleY(.76)}75%{transform:rotate(-5deg)}}
-@media(max-width:760px){.game-screen{height:auto;min-height:100svh;overflow:visible}.slot-stage{grid-template-columns:1fr;gap:18px}.slot-left{padding-right:44px}.slot-history{max-height:340px}.slot-history-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.slot-window{height:200px}}
-@media(prefers-reduced-motion:reduce){.slot-stage *, .slot-stage *::before,.slot-stage *::after{animation:none!important;transition:none!important}.slot-moving{filter:none}}
+.game-screen {
+    height: 100svh;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(10px, 2vh, 22px) 4vw;
+    background: radial-gradient(ellipse at 45% 38%, #fff8e7, #e7dfce);
+    isolation: isolate;
+}
+
+.game-screen>.snow {
+    z-index: -1;
+}
+
+.game-screen>.title-group {
+    flex: none;
+}
+
+.game-screen h1 {
+    font-size: clamp(36px, 7vw, 9vh);
+    margin: 8px 0 0;
+    line-height: .9;
+}
+
+.game-screen .script {
+    font-family: 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: clamp(32px, 5vw, 6vh);
+    line-height: .9;
+    margin: 0;
+    transform: rotate(-5deg);
+}
+
+.game-screen>.game {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-screen .toolbar {
+    flex: none;
+    margin: 7px 0 12px;
+}
+
+.slot-stage {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(18px, 4vw, 65px);
+    width: min(100%, 1250px);
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.slot-left {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: clamp(42px, 5vw, 75px);
+}
+
+.slot-cabinet {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 570px;
+    margin: 0 auto;
+    padding: clamp(12px, 2.5vh, 28px);
+    border: 5px solid #7a1824;
+    border-radius: 48px 48px 24px 24px;
+    background: linear-gradient(115deg, #8c1425, #d3313d 35%, #b51c30 65%, #771724);
+    box-shadow: inset 0 0 0 3px #e0a44c, inset 0 0 0 6px #932029, 0 8px 0 #6c1921, 0 15px 28px #46251e35;
+    color: #fff2cc;
+}
+
+.slot-crown {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 4px;
+    text-shadow: 0 2px #611320;
+    margin: 0 0 10px;
+}
+
+.slot-crown span {
+    font-size: clamp(9px, 1vw, 13px);
+    letter-spacing: .17em;
+    font-weight: 800;
+}
+
+.slot-crown strong {
+    font: 900 clamp(21px, 3.2vw, 39px)/1 Georgia, serif;
+    letter-spacing: -.025em;
+}
+
+.slot-frame {
+    position: relative;
+    z-index: 1;
+    padding: clamp(9px, 1.5vh, 17px);
+    border: 3px solid #7c4b24;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f8e7b6, #c99948 50%, #ffe6a6);
+    box-shadow: inset 0 0 0 2px #fff2c5, 0 4px 8px #55152255;
+    color: #503121;
+}
+
+.slot-label {
+    font-size: clamp(9px, 1vw, 12px);
+    font-weight: 900;
+    letter-spacing: .12em;
+    margin-bottom: 7px;
+}
+
+.slot-window {
+    height: clamp(130px, 26vh, 310px);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse, #fffdf3, #e7d9bc);
+    border: 5px solid #81552c;
+    border-radius: 12px;
+    box-shadow: inset 0 6px 15px #4b2c293b, inset 0 -6px 15px #4b2c293b;
+}
+
+.slot-window::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(#5c412327, transparent 20%, transparent 80%, #5c412327);
+}
+
+.slot-item {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    padding: 8px 22px;
+    color: #253e30;
+}
+
+.slot-icon {
+    font-size: clamp(56px, 12vh, 125px);
+    line-height: 1.05;
+}
+
+.slot-item strong {
+    font-size: clamp(17px, 3.2vh, 34px);
+    line-height: 1.05;
+}
+
+.slot-moving {
+    animation: slotScroll .16s linear infinite;
+    filter: blur(1.4px);
+}
+
+.slot-landed {
+    animation: slotLand .65s cubic-bezier(.18, .9, .3, 1.2) both;
+}
+
+.slot-guide {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #b72335;
+    z-index: 2;
+    font-size: 18px;
+}
+
+.slot-guide.left {
+    left: 4px
+}
+
+.slot-guide.right {
+    right: 4px
+}
+
+.slot-pull {
+    display: block;
+    width: 100%;
+    margin: 10px 0 5px;
+    background: linear-gradient(#265747, #132e2e);
+    border: 2px solid #f8db8e;
+    color: #fff2ca;
+    font-weight: 900;
+    letter-spacing: .08em;
+    box-shadow: 0 4px #102020;
+    font-size: clamp(13px, 1.5vw, 19px);
+    padding: 9px;
+}
+
+.slot-pull:hover:not(:disabled) {
+    background: #34705b;
+    transform: translateY(-2px);
+}
+
+.slot-caption {
+    font-size: 11px;
+}
+
+.slot-lights {
+    position: absolute;
+    inset: 3px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.slot-lights i {
+    position: absolute;
+    width: clamp(5px, .7vw, 10px);
+    aspect-ratio: 1;
+    background: #fff4b4;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 7px #ffd05c;
+    animation: slotGlow 1.7s calc(var(--i)*-.08s) infinite;
+}
+
+.slot-active .slot-lights i {
+    animation-duration: .45s;
+}
+
+.slot-revealed .slot-window {
+    animation: slotFlash .8s ease-out;
+}
+
+.slot-lever-mount {
+    position: absolute;
+    right: -32px;
+    top: 59%;
+    width: 38px;
+    height: 50px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #5d534a, #e6d8ba, #756552);
+    border: 3px solid #82572d;
+    z-index: 2;
+}
+
+.slot-lever {
+    position: absolute;
+    left: 0;
+    bottom: 15px;
+    width: 56px;
+    height: clamp(90px, 17vh, 170px);
+    background: none;
+    border: 0;
+    padding: 0;
+    transform-origin: 17px 95%;
+    transition: transform .35s;
+}
+
+.slot-lever:disabled {
+    opacity: 1;
+}
+
+.slot-lever:hover:not(:disabled) {
+    transform: rotate(9deg);
+}
+
+.slot-pulled {
+    animation: slotLever .65s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+.slot-rod {
+    position: absolute;
+    left: 12px;
+    bottom: 0;
+    width: 14px;
+    height: calc(100% - 20px);
+    border-radius: 7px;
+    background: linear-gradient(90deg, #5b5a58, #d4d2cd 38%, #fff 52%, #82796d 80%);
+    box-shadow: 2px 1px 5px #0004;
+}
+
+.slot-knob {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #791525;
+    border-radius: 50%;
+    background: radial-gradient(circle at 29% 22%, #ffb2a2, #d92f40 38%, #851322 85%);
+    box-shadow: 2px 5px 6px #0004;
+}
+
+.slot-base {
+    font-size: 14px;
+    letter-spacing: .35em;
+    margin-top: 9px;
+    color: #f8da88;
+}
+
+.slot-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    font-size: 12px;
+    margin: 16px 0 5px;
+    white-space: nowrap;
+}
+
+.slot-counter progress {
+    width: 35%;
+    height: 10px;
+}
+
+.slot-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.slot-actions button {
+    padding: 8px 16px;
+}
+
+.slot-bingo {
+    background: #b82034;
+    color: #fff7de;
+    border-color: #8a1527;
+}
+
+.slot-history {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    padding: 0;
+    overflow: hidden;
+    background: #faf2df;
+    border: 2px solid #d4bb8b;
+    box-shadow: 0 5px 16px #614c2220;
+}
+
+.slot-history-heading {
+    flex: none;
+    background: #284f3b;
+    color: #fff3d5;
+    padding: 14px 15px;
+    text-align: center;
+}
+
+.slot-history-heading span {
+    font-size: 10px;
+    letter-spacing: .17em;
+}
+
+.slot-history-heading h2 {
+    font: 700 clamp(24px, 3vw, 36px)/1 Georgia, serif;
+    margin: 4px 0 6px;
+}
+
+.slot-history-heading p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.slot-history-grid {
+    min-height: 0;
+    overflow: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 7px;
+    padding: 10px;
+    flex: 1;
+}
+
+.slot-history-item {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    min-height: 70px;
+    background: #fffaf0;
+    border: 1px solid #dccbad;
+    border-radius: 8px;
+    padding: 8px 3px;
+    text-align: center;
+}
+
+.slot-history-item small {
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    font-size: 9px;
+    color: #806b50;
+}
+
+.slot-history-item span {
+    font-size: clamp(22px, 3.8vh, 38px);
+}
+
+.slot-history-item strong {
+    font-size: clamp(10px, 1vw, 13px);
+    line-height: 1.1;
+}
+
+.slot-new {
+    border: 2px solid #bd2032;
+    background: #fff0ca;
+    animation: slotLand .5s both;
+}
+
+.slot-empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 40px;
+    color: #28543e;
+}
+
+.slot-empty p {
+    font-size: 14px;
+}
+
+@keyframes slotGlow {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 12px #ffde78
+    }
+
+    50% {
+        opacity: .55;
+        box-shadow: 0 0 3px #ffde78
+    }
+}
+
+@keyframes slotScroll {
+    from {
+        transform: translateY(-28%)
+    }
+
+    to {
+        transform: translateY(28%)
+    }
+}
+
+@keyframes slotLand {
+    from {
+        transform: scale(.75);
+        opacity: .6
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+@keyframes slotFlash {
+
+    0%,
+    100% {
+        box-shadow: inset 0 0 16px #4b2c293b
+    }
+
+    40% {
+        box-shadow: inset 0 0 35px #ffdb69, 0 0 22px #ffe4a0
+    }
+}
+
+@keyframes slotLever {
+
+    0%,
+    100% {
+        transform: rotate(0)
+    }
+
+    35% {
+        transform: rotate(42deg) scaleY(.76)
+    }
+
+    75% {
+        transform: rotate(-5deg)
+    }
+}
+
+@media(max-width:760px) {
+    .game-screen {
+        height: auto;
+        min-height: 100svh;
+        overflow: visible
+    }
+
+    .slot-stage {
+        grid-template-columns: 1fr;
+        gap: 18px
+    }
+
+    .slot-left {
+        padding-right: 44px
+    }
+
+    .slot-history {
+        max-height: 340px
+    }
+
+    .slot-history-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+    }
+
+    .slot-window {
+        height: 200px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .slot-stage *,
+    .slot-stage *::before,
+    .slot-stage *::after {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .slot-moving {
+        filter: none
+    }
+}
 
 /* Phase 4.2: perimeter lights and continuous mechanical reel */
-.slot-lights {inset:0;width:100%;height:100%;z-index:2;overflow:visible;pointer-events:none;}
-.slot-lights circle {fill:#fff3ae;filter:drop-shadow(0 0 2px #ffcb54);animation:perimeterGlow 2s calc(var(--i)*-.09s) infinite;}
-.slot-active .slot-lights circle {animation-duration:.65s;animation-delay:calc(var(--i)*-.045s);}
-.slot-revealed .slot-lights circle {animation:perimeterReveal .7s both,perimeterGlow 2s calc(.7s + var(--i)*-.09s) infinite;}
-@keyframes perimeterGlow {0%,100%{opacity:1;filter:drop-shadow(0 0 5px #ffe18a)}50%{opacity:.65;filter:drop-shadow(0 0 2px #ffcb54)}}
-@keyframes perimeterReveal {0%,60%{opacity:1;fill:#fffdf2;filter:drop-shadow(0 0 7px #ffe18a)}100%{fill:#fff3ae;}}
-.slot-reel-strip {position:absolute;inset:0 0 auto;height:calc(var(--reel-count)*100%);display:flex;flex-direction:column;will-change:transform;animation:mechanicalReel 3s cubic-bezier(.333333,1,.666667,1) both;}
-.slot-reel-cell {flex:0 0 calc(100% / var(--reel-count));height:calc(100% / var(--reel-count));min-height:0;}
-@keyframes mechanicalReel {0%{transform:translateY(0);filter:blur(2px)}70%{filter:blur(.65px)}100%{transform:translateY(var(--reel-end));filter:blur(0)}}
-.slot-pulled {animation:leverSpring .75s cubic-bezier(.2,.75,.25,1) both;}
-@keyframes leverSpring {0%,100%{transform:rotate(0)}28%{transform:rotate(35deg) scaleY(.7)}70%{transform:rotate(-7deg)}85%{transform:rotate(3deg)}}
-.slot-new {animation:historyArrival .65s cubic-bezier(.2,.8,.2,1) both;}
-@keyframes historyArrival {0%{opacity:0;transform:translateY(12px) scale(.92);box-shadow:0 0 0 #e5b344}65%{opacity:1;box-shadow:0 0 15px #e5b344}100%{transform:none;opacity:1;box-shadow:0 0 0 #e5b344}}
-.slot-bingo:not(:disabled) {background:linear-gradient(#d73b49,#9b1729);border:2px solid #e6bd69;box-shadow:0 3px #781725,0 0 10px #d6a44766;color:#fff0bd;}
-.mobile-rules {display:none;}
-@media(max-width:760px){.mobile-rules{display:inline-block}}
-@media(prefers-reduced-motion:reduce){.slot-reel-strip{transform:translateY(0);filter:none}}
+.slot-lights {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.slot-lights circle {
+    fill: #fff3ae;
+    filter: drop-shadow(0 0 2px #ffcb54);
+    animation: perimeterGlow 2s calc(var(--i)*-.09s) infinite;
+}
+
+.slot-active .slot-lights circle {
+    animation-duration: .65s;
+    animation-delay: calc(var(--i)*-.045s);
+}
+
+.slot-revealed .slot-lights circle {
+    animation: perimeterReveal .7s both, perimeterGlow 2s calc(.7s + var(--i)*-.09s) infinite;
+}
+
+@keyframes perimeterGlow {
+
+    0%,
+    100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #ffe18a)
+    }
+
+    50% {
+        opacity: .65;
+        filter: drop-shadow(0 0 2px #ffcb54)
+    }
+}
+
+@keyframes perimeterReveal {
+
+    0%,
+    60% {
+        opacity: 1;
+        fill: #fffdf2;
+        filter: drop-shadow(0 0 7px #ffe18a)
+    }
+
+    100% {
+        fill: #fff3ae;
+    }
+}
+
+.slot-reel-strip {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--reel-count)*100%);
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+    animation: mechanicalReel 3s cubic-bezier(.333333, 1, .666667, 1) both;
+}
+
+.slot-reel-cell {
+    flex: 0 0 calc(100% / var(--reel-count));
+    height: calc(100% / var(--reel-count));
+    min-height: 0;
+}
+
+@keyframes mechanicalReel {
+    0% {
+        transform: translateY(0);
+        filter: blur(2px)
+    }
+
+    70% {
+        filter: blur(.65px)
+    }
+
+    100% {
+        transform: translateY(var(--reel-end));
+        filter: blur(0)
+    }
+}
+
+.slot-pulled {
+    animation: leverSpring .75s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes leverSpring {
+
+    0%,
+    100% {
+        transform: rotate(0)
+    }
+
+    28% {
+        transform: rotate(35deg) scaleY(.7)
+    }
+
+    70% {
+        transform: rotate(-7deg)
+    }
+
+    85% {
+        transform: rotate(3deg)
+    }
+}
+
+.slot-new {
+    animation: historyArrival .65s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes historyArrival {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(.92);
+        box-shadow: 0 0 0 #e5b344
+    }
+
+    65% {
+        opacity: 1;
+        box-shadow: 0 0 15px #e5b344
+    }
+
+    100% {
+        transform: none;
+        opacity: 1;
+        box-shadow: 0 0 0 #e5b344
+    }
+}
+
+.slot-bingo:not(:disabled) {
+    background: linear-gradient(#d73b49, #9b1729);
+    border: 2px solid #e6bd69;
+    box-shadow: 0 3px #781725, 0 0 10px #d6a44766;
+    color: #fff0bd;
+}
+
+.mobile-rules {
+    display: none;
+}
+
+@media(max-width:760px) {
+    .mobile-rules {
+        display: inline-block
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .slot-reel-strip {
+        transform: translateY(0);
+        filter: none
+    }
+}

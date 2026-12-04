@@ -1,0 +1,32 @@
+/* Vintage confirmation card, scoped to reset only. */
+.paper.reset-paper {
+    width: min(510px, 92vw);
+    max-height: calc(100svh - 72px);
+    overflow: auto;
+    padding: 38px clamp(22px, 4vw, 44px) 24px;
+    border: 10px solid transparent;
+    border-radius: 5px;
+    background: linear-gradient(#f8efdb, #f8efdb) padding-box,
+        repeating-conic-gradient(#b92132 0% 25%, #eed3c2 0% 50%, #cd6870 0% 75%, #eed3c2 0% 100%) border-box 0 0 / 24px 24px;
+    box-shadow: 0 10px 0 -5px #8b2935, 0 22px 65px #30241855;
+    text-align: center;
+    animation: resetEnter .48s cubic-bezier(.2,.8,.25,1.08) both;
+}
+.reset-paper .close {
+    width: 34px; height: 34px; padding: 0;
+    border: 0; border-radius: 50%;
+    background: #b92132; color: #fff5dd; font-size: 23px;
+}
+.reset-kicker { display: block; font-size: 10px; font-weight: 900; letter-spacing: .19em; color: #28543e; }
+.reset-holly { margin: 8px auto 0; font-size: 26px; color: #c69c48; }
+.reset-paper h2 { margin: 4px 0 25px; font-size: clamp(35px, 6vw, 58px); font-weight: 900; line-height: .95; letter-spacing: -.05em; }
+.reset-paper h2 em { display: block; font: italic clamp(30px, 5vw, 48px)/1 'Snell Roundhand', 'Brush Script MT', Georgia, cursive; color: #20241e; transform: rotate(-5deg); letter-spacing: normal; }
+.reset-paper .reset-note { margin: 0 auto 22px; padding: 12px; border-radius: 8px; background: #fff1ad; color: #3b3426; font-size: 16px; line-height: 1.5; }
+.reset-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.reset-actions button { padding: 12px 16px; transition: transform .2s, filter .2s; }
+.reset-actions button:first-child { background: #28543e; color: #fff5d8; border: 2px solid #cfa44e; }
+.reset-actions .reset-confirm { background: #b92132; color: #fff5d8; border: 2px solid #cfa44e; }
+.reset-actions button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.reset-stars { color: #b58b3f; letter-spacing: .4em; margin-top: 20px; }
+@keyframes resetEnter { from { opacity: 0; transform: translateY(-35px) rotate(-4deg) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .paper.reset-paper, .reset-actions button { animation: none !important; transition: none !important; } }

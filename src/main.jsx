@@ -5,6 +5,7 @@ import "./style.css";
 import SlotMachine from "./components/SlotMachine.jsx";
 import HowToPlay from "./components/HowToPlay.jsx";
 import "./stage-transition.css";
+import "./reset-dialog.css";
 import Celebration from "./components/Celebration.jsx";
 const KEY = "tesla-bingo-v1";
 function load() {
@@ -472,7 +473,7 @@ function App() {
                                   ? "Reset game"
                                   : "Bingo celebration"
                         }
-                        className="paper"
+                        className={modal === "reset" ? "paper reset-paper" : "paper"}
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button
@@ -484,14 +485,15 @@ function App() {
                         </button>
                         {modal === "reset" ? (
                             <>
-                                <h2>Start a new game?</h2>
-                                <p>This clears all called items.</p>
-                                <button className="primary" onClick={reset}>
-                                    Yes, reset
-                                </button>{" "}
-                                <button onClick={() => setModal("")}>
-                                    Cancel
-                                </button>
+                                <span className="reset-kicker">✦ NORTH POLE EXPRESS ✦</span>
+                                <div className="reset-holly" aria-hidden="true">✦</div>
+                                <h2>NEW GAME<em>Start fresh?</em></h2>
+                                <p className="reset-note">All previously called items will be cleared, and all 35 Christmas items will return to the drawing pool.</p>
+                                <div className="reset-actions">
+                                    <button onClick={() => setModal("")}>Keep playing</button>
+                                    <button className="reset-confirm" onClick={reset}>Yes, reset game</button>
+                                </div>
+                                <div className="reset-stars" aria-hidden="true">✦ ★ ✦</div>
                             </>
                         ) : (
                             <>
