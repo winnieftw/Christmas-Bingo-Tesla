@@ -5,3 +5,6 @@ Home → Start game → click the lever or Pull the lever. A single item is rand
 
 ## v1.1 — Phase 2 main menu
 Canva-inspired full-viewport home screen, locally drawn SVG decorations, animated title, snowfall, clipboard and marquee. The original draw logic and localStorage key are unchanged. School branding is text-only until original logos are supplied. The rules dialog and slot-machine design remain primarily from v1. No extra dependencies.
+
+## V2.1 main-screen polish
+Layered snowfall, hanging ornaments, animated string lights, periodic sleigh flyby and clickable presents. Game logic unchanged.
