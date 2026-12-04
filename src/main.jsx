@@ -4,6 +4,7 @@ import { items, remaining, pick, validHistory } from "./game.mjs";
 import "./style.css";
 import SlotMachine from "./components/SlotMachine.jsx";
 import HowToPlay from "./components/HowToPlay.jsx";
+import "./stage-transition.css";
 const KEY = "tesla-bingo-v1";
 function load() {
     try {
@@ -357,9 +358,9 @@ function App() {
         }
     }
     return (
-        <main className={screen === "home" ? "home-screen" : "game-screen"}>
-            <Snow home={screen === "home"} />
-            {screen === "home" && <WinterExtras />}
+        <main className={`home-screen christmas-stage ${screen === "game" ? "is-playing" : "is-home"}`}>
+            <Snow home={true} />
+            <WinterExtras />
             <header>
                 <span>TESLA · HOLIDAY PARTY</span>
                 <button onClick={fullscreen}>⛶ Full screen</button>
@@ -368,11 +369,12 @@ function App() {
                 <h1>CHRISTMAS</h1>
                 <div className="script">Bingo</div>
             </div>
-            {screen === "home" ? (
+            <div className="stage-body">
                 <section className="home">
                     <HolidayDecor />
                     <button
                         className="clipboard"
+                        disabled={busy}
                         onClick={() => setModal("rules")}
                     >
                         <span className="clip-top" />
@@ -383,7 +385,7 @@ function App() {
                         </span>
                         <span className="clip-hint">CLICK FOR RULES</span>
                     </button>
-                    <div className="marquee">
+                    <div className="marquee" aria-hidden={screen === "game"}>
                         <div className="marquee-lights" aria-hidden="true">
                             {Array.from({ length: 32 }, (_, i) => (
                                 <i
@@ -402,6 +404,8 @@ function App() {
                             </span>
                             <button
                                 className="primary"
+                                disabled={screen === "game"}
+                                tabIndex={screen === "game" ? -1 : 0}
                                 onClick={() => setScreen("game")}
                             >
                                 {called.length ? "Resume game" : "Start game"}{" "}
@@ -411,8 +415,7 @@ function App() {
                         </div>
                     </div>
                 </section>
-            ) : (
-                <section className="game">
+                <section className="game stage-game" aria-hidden={screen !== "game"} ref={node => { if (node) node.inert = screen !== "game"; }}>
                     <div className="toolbar">
                         <button
                             disabled={busy}
@@ -441,7 +444,7 @@ function App() {
                         onReset={() => setModal("reset")}
                     />
                 </section>
-            )}
+            </div>
             {warning && <p role="status">{warning}</p>}
             {celebrate > 0 && (
                 <div className="confetti" key={celebrate} aria-hidden="true">
