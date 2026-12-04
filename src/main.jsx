@@ -6,6 +6,7 @@ import SlotMachine from "./components/SlotMachine.jsx";
 import HowToPlay from "./components/HowToPlay.jsx";
 import "./stage-transition.css";
 import "./reset-dialog.css";
+import "./control-polish.css";
 import Celebration from "./components/Celebration.jsx";
 const KEY = "tesla-bingo-v1";
 function load() {
@@ -138,10 +139,36 @@ function Snow({ home }) {
         </div>
     );
 }
+function ControlIcon({ name }) {
+    const paths = {
+        home: <><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></>,
+        sound: <><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></>,
+        mute: <><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="m16 9 6 6m0-6-6 6"/></>,
+        expand: <path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>,
+        shrink: <path d="M3 9h6V3m6 0v6h6M3 15h6v6m12-6h-6v6"/>,
+    };
+    return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
+}
 function HolidayDecor() {
-    const [spark, setSpark] = useState(0);
+    const [sparks, setSparks] = useState({});
+    const serial = useRef(0);
+    function burst(side, event) {
+        const target = event.currentTarget;
+        const bounds = target.getBoundingClientRect();
+        const parent = target.closest(".holiday-decor").getBoundingClientRect();
+        const x = bounds.left + bounds.width / 2 - parent.left;
+        const y = bounds.top + bounds.height * .45 - parent.top;
+        const id = ++serial.current;
+        setSparks(old => ({ ...old, [side]: { id, x, y } }));
+    }
+    function giftKey(side, event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            burst(side, event);
+        }
+    }
     return (
-        <div className="holiday-decor" aria-hidden="true">
+        <div className="holiday-decor">
             <svg className="tree-art" viewBox="0 0 250 330">
                 <path d="M111 278h28v44h-28z" fill="#80513b" />
                 <g
@@ -185,6 +212,11 @@ function HolidayDecor() {
                     />
                 ))}
                 {/* Presents in front of the Christmas tree */}
+                <g className="tree-gift-target" role="button" tabIndex={0}
+                    aria-label="Open presents beneath the Christmas tree"
+                    onClick={e => burst("right", e)}
+                    onKeyDown={e => giftKey("right", e)}>
+                <rect className="gift-hit-area" x="8" y="250" width="232" height="80" fill="transparent" />
                 {[
                     [18, 267, 62, 60, "#b91f32", "#f3d8b5"],
                     [88, 280, 76, 47, "#286044", "#f5b7b2"],
@@ -207,6 +239,7 @@ function HolidayDecor() {
                         />
                     </g>
                 ))}
+                </g>
             </svg>
             <svg
                 className="gift-art"
@@ -214,13 +247,8 @@ function HolidayDecor() {
                 role="button"
                 tabIndex={0}
                 aria-label="Open Christmas gift surprise"
-                onClick={() => setSpark((v) => v + 1)}
-                onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setSpark((v) => v + 1);
-                    }
-                }}
+                onClick={e => burst("left", e)}
+                onKeyDown={e => giftKey("left", e)}
             >
                 {[
                     [8, 83, 65, 65, "#b91f32", "#f3d8b5"],
@@ -253,22 +281,19 @@ function HolidayDecor() {
                     </g>
                 ))}
             </svg>
-            {spark > 0 && (
-                <div className="gift-sparks" key={spark}>
-                    {Array.from({ length: 18 }, (_, i) => (
-                        <i
-                            key={i}
-                            style={{
-                                "--x": `${Math.cos(i * 2.4) * 100}px`,
-                                "--y": `${-35 - Math.abs(Math.sin(i * 2.4)) * 130}px`,
-                                color: ["#c79b39", "#bd2032", "#28543e"][i % 3],
-                            }}
-                        >
-                            ✦
-                        </i>
+            {Object.entries(sparks).map(([side, burst]) => (
+                <div className="gift-sparks corner-sparks" key={`${side}-${burst.id}`}
+                    aria-hidden="true" style={{ left: burst.x, top: burst.y }}>
+                    {Array.from({ length: 26 }, (_, i) => (
+                        <i key={i} style={{
+                            "--x": `${Math.cos(i * 2.4) * (65 + i % 5 * 14)}px`,
+                            "--y": `${-35 - Math.abs(Math.sin(i * 2.4)) * 155}px`,
+                            color: ["#c79b39", "#bd2032", "#28543e"][i % 3],
+                            fontSize: `${13 + i % 4 * 6}px`,
+                        }}>{i % 3 === 0 ? "★" : "✦"}</i>
                     ))}
                 </div>
-            )}
+            ))}
         </div>
     );
 }
@@ -281,6 +306,12 @@ function App() {
         [celebrate, setCelebrate] = useState(0),
         [sound, setSound] = useState(false),
         [warning, setWarning] = useState("");
+    const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
+    useEffect(() => {
+        const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
+        document.addEventListener("fullscreenchange", sync);
+        return () => document.removeEventListener("fullscreenchange", sync);
+    }, []);
     const lock = useRef(false),
         timer = useRef(null),
         audio = useRef(null),
@@ -374,7 +405,10 @@ function App() {
             <WinterExtras />
             <header>
                 <span>TESLA · HOLIDAY PARTY</span>
-                <button onClick={fullscreen}>⛶ Full screen</button>
+                <button className="holiday-control control-fullscreen" onClick={fullscreen}>
+                    <ControlIcon name={isFullscreen ? "shrink" : "expand"} />
+                    <span>{isFullscreen ? "Exit full screen" : "Full screen"}</span>
+                </button>
             </header>
             <div className="title-group">
                 <h1>CHRISTMAS</h1>
@@ -428,15 +462,15 @@ function App() {
                 </section>
                 <section className="game stage-game" aria-hidden={screen !== "game"} ref={node => { if (node) node.inert = screen !== "game"; }}>
                     <div className="toolbar">
-                        <button
-                            disabled={busy}
-                            onClick={() => setScreen("home")}
-                        >
-                            ← Home
+                        <button className="holiday-control control-home"
+                            disabled={busy} onClick={() => setScreen("home")}>
+                            <ControlIcon name="home" /> <span>Home</span>
                         </button>
-                        <button className="mobile-rules" onClick={() => setModal("rules")} disabled={busy}>How to play</button>
-                        <button onClick={() => setSound(!sound)}>
-                            {sound ? "🔊 Sound on" : "🔇 Sound off"}
+                        <button className="mobile-rules holiday-control control-home" onClick={() => setModal("rules")} disabled={busy}>How to play</button>
+                        <button className={`holiday-control control-sound ${sound ? "sound-active" : ""}`}
+                            aria-pressed={sound} onClick={() => setSound(v => !v)}>
+                            <ControlIcon name={sound ? "sound" : "mute"} />
+                            <span>{sound ? "Sound on" : "Sound off"}</span>
                         </button>
                     </div>
                     <SlotMachine

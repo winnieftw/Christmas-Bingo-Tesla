@@ -1,0 +1,43 @@
+/* Navigation tickets — scoped to stage controls only. */
+.christmas-stage .holiday-control {
+    --ticket-top: #315d47;
+    --ticket-bottom: #173b30;
+    --ticket-shadow: #102e26;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 6px 15px;
+    border: 1px solid #cba65d;
+    border-radius: 7px;
+    background: linear-gradient(155deg, var(--ticket-top), var(--ticket-bottom));
+    color: #fff2ce;
+    box-shadow: inset 0 0 0 2px #ffffff12, 0 3px 0 var(--ticket-shadow), 0 5px 9px #38261620;
+    font: 700 12px/1.2 Arial, sans-serif;
+    letter-spacing: .035em;
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.christmas-stage .holiday-control svg { width: 17px; height: 17px; flex: none; color: #f3d58d; }
+.christmas-stage .holiday-control.control-home { --ticket-top: #bd3142; --ticket-bottom: #901929; --ticket-shadow: #721525; }
+.christmas-stage .holiday-control.control-fullscreen { --ticket-top: #285244; --ticket-bottom: #142f29; }
+.christmas-stage .holiday-control.control-sound:not(.sound-active) { --ticket-top: #52635a; --ticket-bottom: #34483d; }
+.christmas-stage .holiday-control.sound-active svg { filter: drop-shadow(0 0 3px #f3d58d); }
+.christmas-stage .holiday-control:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.12); box-shadow: inset 0 0 0 2px #ffffff15, 0 5px 0 var(--ticket-shadow), 0 7px 12px #38261625; }
+.christmas-stage .holiday-control:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 0 0 2px #ffffff12, 0 1px 0 var(--ticket-shadow); }
+.christmas-stage .holiday-control:focus-visible { outline: 2px solid #a57927; outline-offset: 4px; }
+.christmas-stage .stage-game .toolbar { gap: 10px; }
+.christmas-stage .stage-game .toolbar .holiday-control { padding: 6px 15px; }
+.christmas-stage .holiday-control.mobile-rules { display: none; }
+@media (max-width: 760px) { .christmas-stage .holiday-control.mobile-rules { display: inline-flex; } }
+
+/* Both corner gift clusters are interactive; leave the tree itself decorative. */
+.christmas-stage .tree-art { pointer-events: none; }
+.christmas-stage .tree-gift-target { pointer-events: auto; cursor: pointer; }
+.christmas-stage .tree-gift-target:hover .gift,
+.christmas-stage .tree-gift-target:focus-visible .gift { animation: giftWiggle .55s ease-in-out infinite; }
+.christmas-stage .gift-art:focus-visible,
+.christmas-stage .tree-gift-target:focus-visible { outline: 2px dashed #b58a35; outline-offset: 3px; }
+.christmas-stage .corner-sparks { position: absolute; right: auto; bottom: auto; z-index: 5; pointer-events: none; }
+.christmas-stage .corner-sparks i { text-shadow: 0 0 5px #ffe5a5; animation: giftSpark 1.3s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .christmas-stage .corner-sparks { display: none; } .christmas-stage .holiday-control { transition: none; } }
