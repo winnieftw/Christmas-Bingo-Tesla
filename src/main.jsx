@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { items, remaining, pick, validHistory } from "./game.mjs";
 import "./style.css";
+import SlotMachine from "./components/SlotMachine.jsx";
 import HowToPlay from "./components/HowToPlay.jsx";
 const KEY = "tesla-bingo-v1";
 function load() {
@@ -429,111 +430,16 @@ function App() {
                             {sound ? "🔊 Sound on" : "🔇 Sound off"}
                         </button>
                     </div>
-                    <div className="game-layout">
-                        <div className="machine-wrap">
-                            <div className="machine">
-                                <div className="bulbs">
-                                    {Array.from({ length: 13 }, (_, i) => (
-                                        <i
-                                            key={i}
-                                            style={{
-                                                animationDelay: `${i * 0.12}s`,
-                                            }}
-                                        />
-                                    ))}
-                                </div>
-                                <div className="sign">★ HOLIDAY EXPRESS ★</div>
-                                <div
-                                    className="window"
-                                    aria-live={busy ? "off" : "polite"}
-                                >
-                                    <div
-                                        className={
-                                            busy ? "reel rolling" : "reel"
-                                        }
-                                        key={
-                                            busy
-                                                ? "rolling"
-                                                : (last?.id ?? "initial")
-                                        }
-                                    >
-                                        <div className="symbol">
-                                            {current?.icon ?? "🎁"}
-                                        </div>
-                                        <strong>
-                                            {current?.name ?? "Ready to play!"}
-                                        </strong>
-                                    </div>
-                                </div>
-                                <button
-                                    className="primary"
-                                    disabled={busy || !pool.length}
-                                    onClick={spin}
-                                >
-                                    {busy
-                                        ? "Spinning…"
-                                        : pool.length
-                                          ? "Pull the lever"
-                                          : "All 35 items called"}
-                                </button>
-                                <div className="bulbs">
-                                    {Array.from({ length: 13 }, (_, i) => (
-                                        <i
-                                            key={i}
-                                            style={{
-                                                animationDelay: `${i * 0.12}s`,
-                                            }}
-                                        />
-                                    ))}
-                                </div>
-                                <button
-                                    aria-label="Pull slot machine lever"
-                                    className={
-                                        "lever " + (busy ? "pulled" : "")
-                                    }
-                                    disabled={busy || !pool.length}
-                                    onClick={spin}
-                                >
-                                    <span className="rod" />
-                                    <span className="knob" />
-                                </button>
-                            </div>
-                            <p className="count">
-                                {called.length} called / 35 · {pool.length}{" "}
-                                remaining
-                            </p>
-                            <progress max="35" value={called.length} />
-                            <div className="actions">
-                                <button
-                                    disabled={busy || !called.length}
-                                    onClick={() => {
-                                        setModal("winner");
-                                        setCelebrate(Date.now());
-                                    }}
-                                >
-                                    🎉 BINGO!
-                                </button>
-                                <button
-                                    disabled={busy}
-                                    onClick={() => setModal("reset")}
-                                >
-                                    Reset game
-                                </button>
-                            </div>
-                        </div>
-                        <aside>
-                            <h2>Called items</h2>
-                            <p>Use this record to verify winning cards.</p>
-                            <ol>
-                                {called.map((id) => (
-                                    <li key={id}>
-                                        {items[id].icon} {items[id].name}
-                                    </li>
-                                ))}
-                            </ol>
-                            {!called.length && <p>No items called yet.</p>}
-                        </aside>
-                    </div>
+                    <SlotMachine
+                        current={current}
+                        busy={busy}
+                        called={called}
+                        pool={pool}
+                        items={items}
+                        spin={spin}
+                        onBingo={() => { setModal("winner"); setCelebrate(Date.now()); }}
+                        onReset={() => setModal("reset")}
+                    />
                 </section>
             )}
             {warning && <p role="status">{warning}</p>}
