@@ -25,8 +25,8 @@ function WinterExtras() {
                     stroke="#31553e"
                     strokeWidth="2"
                 />
-                {Array.from({ length: 36 }, (_, i) => {
-                    let x = 14 + i * 27.8,
+                {Array.from({ length: 16 }, (_, i) => {
+                    let x = (i + 0.5) * (1000 / 16),
                         t = (x % 250) / 250,
                         y = 130 * t * (1 - t);
                     return (
