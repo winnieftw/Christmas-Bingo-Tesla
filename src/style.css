@@ -930,8 +930,8 @@ aside li {
 .home-screen .snow span {
     top: -60px;
     animation-name: driftingSnow;
-    animation-duration: 5s !important;
-    scale: 1.5;
+    animation-duration: 10s !important;
+    scale: 3.0;
 }
 
 .home-screen .gift-art {
