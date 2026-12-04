@@ -460,20 +460,45 @@ function App() {
                         </div>
                     </div>
                 </section>
-                <section className="game stage-game" aria-hidden={screen !== "game"} ref={node => { if (node) node.inert = screen !== "game"; }}>
-                    <div className="toolbar">
-                        <button className="holiday-control control-home"
-                            disabled={busy} onClick={() => setScreen("home")}>
-                            <ControlIcon name="home" /> <span>Home</span>
-                        </button>
-                        <button className="mobile-rules holiday-control control-home" onClick={() => setModal("rules")} disabled={busy}>How to play</button>
-                        <button className={`holiday-control control-sound ${sound ? "sound-active" : ""}`}
-                            aria-pressed={sound} onClick={() => setSound(v => !v)}>
-                            <ControlIcon name={sound ? "sound" : "mute"} />
-                            <span>{sound ? "Sound on" : "Sound off"}</span>
-                        </button>
-                    </div>
+                <section
+                    className="game stage-game"
+                    aria-hidden={screen !== "game"}
+                    ref={node => {
+                        if (node) node.inert = screen !== "game";
+                    }}
+                >
                     <SlotMachine
+                        controls={
+                            <div className="toolbar slot-toolbar">
+                                <button
+                                    className="holiday-control control-home"
+                                    disabled={busy}
+                                    onClick={() => setScreen("home")}
+                                >
+                                    <ControlIcon name="home" />
+                                    <span>Home</span>
+                                </button>
+
+                                <button
+                                    className="mobile-rules holiday-control control-home"
+                                    onClick={() => setModal("rules")}
+                                    disabled={busy}
+                                >
+                                    How to play
+                                </button>
+
+                                <button
+                                    className={`holiday-control control-sound ${
+                                        sound ? "sound-active" : ""
+                                    }`}
+                                    aria-pressed={sound}
+                                    onClick={() => setSound(v => !v)}
+                                >
+                                    <ControlIcon name={sound ? "sound" : "mute"} />
+                                    <span>{sound ? "Sound on" : "Sound off"}</span>
+                                </button>
+                            </div>
+                        }
                         current={current}
                         reel={reel}
                         busy={busy}
@@ -481,7 +506,13 @@ function App() {
                         pool={pool}
                         items={items}
                         spin={spin}
-                        onBingo={() => { setModal("winner"); setCelebrate({ type: "bingo", id: Date.now() }); }}
+                        onBingo={() => {
+                            setModal("winner");
+                            setCelebrate({
+                                type: "bingo",
+                                id: Date.now()
+                            });
+                        }}
                         onReset={() => setModal("reset")}
                     />
                 </section>

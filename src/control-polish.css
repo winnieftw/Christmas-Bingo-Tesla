@@ -41,3 +41,46 @@
 .christmas-stage .corner-sparks { position: absolute; right: auto; bottom: auto; z-index: 5; pointer-events: none; }
 .christmas-stage .corner-sparks i { text-shadow: 0 0 5px #ffe5a5; animation: giftSpark 1.3s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .christmas-stage .corner-sparks { display: none; } .christmas-stage .holiday-control { transition: none; } }
+/* Position controls directly above the slot machine */
+.christmas-stage .stage-game .slot-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 100%;
+    max-width: 520px;
+
+    margin: 0 auto 14px;
+    gap: 10px;
+}
+
+/* Vintage reset game button */
+.christmas-stage .holiday-control.control-reset {
+    --ticket-top: #315d47;
+    --ticket-bottom: #173b30;
+    --ticket-shadow: #102e26;
+
+    font-size: 13px;
+    padding: 8px 16px;
+    min-height: 36px;
+}
+
+/* Consistent sizing for the bottom controls */
+.christmas-stage .slot-actions {
+    align-items: center;
+    gap: 12px;
+}
+
+.christmas-stage .slot-actions .slot-bingo {
+    min-height: 36px;
+}
+
+/* Mobile layout */
+@media (max-width: 760px) {
+    .christmas-stage .stage-game .slot-toolbar {
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+    }
+}
