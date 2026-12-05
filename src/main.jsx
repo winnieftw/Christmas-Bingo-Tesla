@@ -404,7 +404,7 @@ function App() {
             <Snow home={true} />
             <WinterExtras />
             <header>
-                <span>TESLA · HOLIDAY PARTY</span>
+                <span>Whateva you want to put up here. Inspired by Anh Thao</span>
                 <button className="holiday-control control-fullscreen" onClick={fullscreen}>
                     <ControlIcon name={isFullscreen ? "shrink" : "expand"} />
                     <span>{isFullscreen ? "Exit full screen" : "Full screen"}</span>
