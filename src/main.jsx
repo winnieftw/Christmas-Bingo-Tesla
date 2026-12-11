@@ -453,8 +453,7 @@ function App() {
                                 tabIndex={screen === "game" ? -1 : 0}
                                 onClick={() => setScreen("game")}
                             >
-                                {called.length ? "Resume game" : "Start game"}{" "}
-                                <span>▶</span>
+                                {called.length ? "Resume Game" : "Start Game"}
                             </button>
                             <p>35 Christmas items · 4 in a row</p>
                         </div>

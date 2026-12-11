@@ -615,31 +615,46 @@ aside li {
 .marquee-kicker {
     display: block;
     font-size: clamp(16px, 2.5vw, 31px);
-    font-weight: 700
+    font-weight: 400;
+    line-height: 1.15
 }
 
 .home-screen .marquee .primary {
     display: block;
-    margin: 12px auto 7px;
-    background: #142c30;
-    color: #fff2d2;
-    border: 0;
-    border-radius: 3px;
-    padding: clamp(9px, 2vh, 20px) clamp(12px, 3vw, 42px);
-    font-size: clamp(29px, 5vw, 62px);
-    line-height: 1.05;
-    box-shadow: 0 4px #071b20;
-    transition: transform .2s, background .2s
+    max-inline-size: 100%;
+    margin: clamp(10px, 1.8vh, 18px) auto 0;
+    padding: clamp(9px, 1.6vh, 16px) clamp(17px, 3.5vw, 46px);
+    font: italic 400 clamp(28px, min(4.6vw, 7vh), 56px)/1.08 var(--font-script);
+    color: #fff3d6;
+    background: linear-gradient(#2c5b40, #173d2b 62%, #102e20);
+    border: 1px solid #c9a65e;
+    border-radius: 999px;
+    text-shadow: 0 1px 2px #0b2418;
+    box-shadow: inset 0 0 0 3px #214a34, inset 0 0 0 4px #d9b97380,
+        0 4px 0 #0e291c, 0 7px 12px #35200b36;
+    transition: transform .18s ease, box-shadow .18s ease
 }
 
-.home-screen .marquee .primary:hover {
-    background: #254a43;
-    transform: scale(1.04)
+.home-screen .marquee .primary:hover:not(:disabled),
+.home-screen .marquee .primary:focus-visible {
+    box-shadow: inset 0 0 0 3px #214a34, inset 0 0 0 4px #e0c588,
+        0 4px 0 #0e291c, 0 0 15px #c69b4780, 0 7px 12px #35200b36
+}
+
+.home-screen .marquee .primary:focus-visible {
+    outline: 2px solid #7d5b22;
+    outline-offset: 4px
+}
+
+.home-screen .marquee .primary:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 0 0 0 3px #214a34, inset 0 0 0 4px #d9b97380,
+        0 2px 0 #0e291c, 0 4px 7px #35200b36
 }
 
 .home-screen .marquee p {
-    font: clamp(11px, 1.2vw, 16px)/1.3 var(--font-sans);
-    margin: 6px 0 0
+    font: clamp(15px, 1.7vw, 22px)/1.2 var(--font-script);
+    margin: clamp(10px, 1.5vh, 16px) 0 0
 }
 
 .marquee-lights {
