@@ -8,6 +8,7 @@ import "./stage-transition.css";
 import "./reset-dialog.css";
 import "./control-polish.css";
 import Celebration from "./components/Celebration.jsx";
+import sponsorLogos from "./images/sponsers.png";
 const KEY = "tesla-bingo-v1";
 function load() {
     try {
@@ -404,7 +405,13 @@ function App() {
             <Snow home={true} />
             <WinterExtras />
             <header>
-                <span>She doesn't like this</span>
+                <img
+                    className="sponsor-logos"
+                    src={sponsorLogos}
+                    alt="Tesla Education Group, IB World School and IB Continuum, CIS Member"
+                    width={6187}
+                    height={1261}
+                />
                 <button className="holiday-control control-fullscreen" onClick={fullscreen}>
                     <ControlIcon name={isFullscreen ? "shrink" : "expand"} />
                     <span>{isFullscreen ? "Exit full screen" : "Full screen"}</span>

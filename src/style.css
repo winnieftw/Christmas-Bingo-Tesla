@@ -453,8 +453,25 @@ aside li {
 }
 
 .home-screen header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     flex: none;
+    gap: 12px;
     color: #344e40
+}
+
+.sponsor-logos {
+    display: block;
+    grid-column: 1;
+    width: clamp(200px, min(32vw, 50vh), 430px);
+    min-width: 0;
+    height: auto;
+    filter: drop-shadow(0 1px 1px #173d2b) drop-shadow(0 1px 2px #173d2b88)
+}
+
+.home-screen header .control-fullscreen {
+    grid-column: 2;
+    justify-self: end
 }
 
 .home-screen .title-group {
@@ -1068,7 +1085,21 @@ aside li {
     }
 
     .home-screen header {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
         margin-top: 18px
+    }
+
+    .home-screen header .control-fullscreen {
+        grid-column: 1;
+        grid-row: 1
+    }
+
+    .sponsor-logos {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+        width: clamp(200px, 68vw, 300px)
     }
 
     .sleigh-flyby {
