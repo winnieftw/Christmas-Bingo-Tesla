@@ -22,6 +22,14 @@
     z-index: 12;
 }
 
+.paper .winner-note {
+    font-family: var(--font-sans);
+}
+
+.paper .winner-congratulations {
+    font: italic clamp(25px, 4vw, 42px)/1.2 var(--font-script);
+}
+
 @media(prefers-reduced-motion:reduce) {
     .celebration-canvas {
         display: none

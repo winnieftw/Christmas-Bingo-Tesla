@@ -34,8 +34,8 @@ export default function SlotMachine({
                     className={`slot-cabinet ${busy ? "slot-active" : current ? "slot-revealed" : ""}`}
                 >
                     <div className="slot-crown">
-                        <span>✦ NORTH POLE EXPRESS ✦</span>
-                        <strong>CHRISTMAS DRAW</strong>
+                        <span>✦ North Pole Express ✦</span>
+                        <strong>Christmas Draw</strong>
                     </div>
                     <svg
                         className="slot-lights"
@@ -76,10 +76,10 @@ export default function SlotMachine({
                     <div className="slot-frame">
                         <div className="slot-label">
                             {busy
-                                ? "THE REEL IS TURNING"
+                                ? "The Reel Is Turning"
                                 : current
-                                  ? "MARK YOUR BINGO CARD!"
-                                  : "YOUR NEXT CHRISTMAS ITEM"}
+                                  ? "Mark Your Bingo Card!"
+                                  : "Your Next Christmas Item"}
                         </div>
                         <div
                             className="slot-window"
@@ -138,10 +138,10 @@ export default function SlotMachine({
                             disabled={disabled}
                         >
                             {busy
-                                ? "SPINNING…"
+                                ? "Spinning…"
                                 : pool.length
-                                  ? "PULL THE LEVER"
-                                  : "ALL 35 ITEMS CALLED"}
+                                  ? "Pull the Lever"
+                                  : "All 35 Items Called"}
                         </button>
                         <div className="slot-caption">
                             {busy
@@ -175,7 +175,7 @@ export default function SlotMachine({
                         disabled={busy || !called.length}
                         onClick={onBingo}
                     >
-                        ✦ BINGO!
+                        ✦ Bingo!
                     </button>
                     <button
                         className="holiday-control control-reset"
@@ -200,7 +200,7 @@ export default function SlotMachine({
             </div>
             <aside className="slot-history">
                 <div className="slot-history-heading">
-                    <span>THE HOST'S RECORD</span>
+                    <span>The Host’s Record</span>
                     <h2>Called items</h2>
                     <p>Check the four winning squares against this list.</p>
                 </div>

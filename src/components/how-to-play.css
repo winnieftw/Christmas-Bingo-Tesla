@@ -5,30 +5,35 @@
 .rules-clip { position: absolute; top: -25px; left: 50%; translate: -50% 0; width: 24%; height: 42px; border-radius: 15px 15px 5px 5px; background: linear-gradient(100deg,#a61429,#c82438 75%,#a31729); box-shadow: 0 4px #8c1927; }
 .rules-clip::before { content: ''; position: absolute; width: 32%; height: 20px; top: -14px; left: 34%; background: #b51d31; border-radius: 7px 7px 0 0; }
 .rules-holly { position: absolute; width: 82px; top: -16px; left: 32px; transform: rotate(-12deg); }
-.rules-close { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #bd2032; color: #fff8e8; font-size: 27px; line-height: 1; transition: transform .2s; }
+.rules-close { font-family: var(--font-sans); position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #bd2032; color: #fff8e8; font-size: 27px; line-height: 1; transition: transform .2s; }
 .rules-close:hover { transform: rotate(12deg) scale(1.08); }
 .rules-holes { position: absolute; left: 12px; top: 25%; bottom: 14%; display: flex; flex-direction: column; justify-content: space-between; }
 .rules-holes i { width: 23px; height: 23px; border-radius: 50%; background: linear-gradient(100deg,#bd203288 56%,#b6aa8c 57%); box-shadow: inset 2px 1px 2px #59432b22; }
-.rules-paper h2 { margin: 8px 0 30px; color: #bd2032; font-size: clamp(38px,5vw,70px); font-weight: 900; line-height: .9; text-align: center; letter-spacing: -.06em; }
-.rules-paper h2 em { display: block; font: italic clamp(34px,4.5vw,58px)/.85 'Snell Roundhand','Brush Script MT',Georgia,cursive; color: #191915; letter-spacing: -.04em; transform: rotate(-6deg); margin-top: -3px; }
+.rules-paper h2 { margin: 8px 0 30px; color: #bd2032; font-size: clamp(38px,5vw,70px); font-weight: 700; line-height: .95; text-align: center; }
+.rules-paper h2 em { display: block; font: italic clamp(34px,4.5vw,58px)/1 var(--font-script); color: #191915; letter-spacing: normal; transform: rotate(-6deg); margin-top: -3px; }
 .rules-body { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: 24px; }
+.rules-steps { font-family: var(--font-sans); }
 .rules-steps p { position: relative; margin: 0 0 17px; display: flex; gap: 11px; align-items: flex-start; font-size: clamp(15px,1.65vw,22px); line-height: 1.42; animation: rulesStep .45s calc(.48s + var(--step)*.27s) both; }
 .rules-steps p > span { flex: none; width: 27px; height: 27px; border-radius: 50%; background: #b91f32; color: #fff8e7; font-weight: bold; font-size: 16px; display: grid; place-items: center; }
 .rules-steps strong { background: #fff1a0; border-radius: 7px; padding: 5px 8px; box-decoration-break: clone; }
 .rules-steps .rules-verification { font-size: clamp(12px,1.1vw,15px); color: #665747; margin: 0 0 6px 38px; }
 .rules-demo { text-align: center; background: #fff8e8; border: 1px solid #d2bd9e; border-radius: 10px; padding: 14px; animation: rulesStep .5s 1.15s both; }
-.rules-demo-kicker { color: #a71c2d; font-size: 11px; font-weight: 900; letter-spacing: .15em; margin-bottom: 10px; }
+.rules-demo-kicker { color: #a71c2d; font-size: clamp(19px, 2.5vw, 28px); font-weight: 700; margin-bottom: 10px; }
 .rules-demo-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; max-width: 260px; margin: auto; }
 .rules-cell { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: #f6edda; border: 1px solid #d1bfa1; border-radius: 5px; font-size: clamp(17px,2.5vw,30px); }
 .rules-cell > span { position: absolute; inset: 10%; display: grid; place-items: center; background: #276044e8; color: #fff7de; border: 2px solid #d3ab58; border-radius: 50%; font-size: clamp(18px,2.8vw,32px); font-weight: bold; animation: rulesSticker .35s calc(var(--mark)*.48s + .2s) both; }
 .rules-pattern { margin: 12px 0 8px; font-weight: 900; color: #286044; }
 .rules-pattern-buttons { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-.rules-pattern-buttons button { font-size: 11px; padding: 5px 7px; }
+.rules-pattern-buttons button { font-size: clamp(15px, 1.5vw, 18px); padding: 5px 6px; }
 .rules-pattern-buttons button[aria-pressed=true] { background: #286044; color: #fff8e7; border-color: #286044; }
 .rules-footer { display: flex; gap: 12px; justify-content: center; margin-top: 22px; position: relative; z-index: 1; animation: rulesStep .4s 1.4s both; }
 .rules-footer .rules-play { color: #fff5da; background: #23573d; border: 2px solid #d0a35a; padding: 12px 24px; box-shadow: 0 3px #183e2b; }
 .rules-footer button:hover { filter: brightness(1.12); }
 .rules-decor { position: absolute; bottom: 7px; right: 9px; color: #cfa44e; font-size: 24px; pointer-events: none; }
+@media (min-width: 701px) and (max-height: 760px) {
+    .rules-demo-grid { max-width: 220px; }
+    .rules-footer { margin-top: 16px; }
+}
 .rules-leaving { animation: rulesShadeOut .28s both; }
 .rules-leaving .rules-board { animation: rulesExit .28s ease-in both; }
 @keyframes rulesShade { from { opacity: 0; } to { opacity: 1; } }
@@ -37,5 +42,5 @@
 @keyframes rulesExit { to { opacity: 0; transform: translateY(-65px) rotate(-5deg) scale(.96); } }
 @keyframes rulesStep { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes rulesSticker { from { opacity: 0; transform: scale(1.7) rotate(-20deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-@media (max-width: 700px) { .rules-board { width: min(95vw, 540px); } .rules-paper { padding: 22px 15px 18px 35px; } .rules-body { grid-template-columns: 1fr; gap: 12px; } .rules-holes { left: 7px; } .rules-holes i { width: 15px; height: 15px; } .rules-holly { width: 55px; left: 10px; } .rules-demo-grid { max-width: 175px; } .rules-decor { display: none; } .rules-paper h2 { margin-bottom: 20px; } }
+@media (max-width: 700px) { .rules-overlay { grid-template-columns: minmax(0, 1fr); padding-inline: 12px; } .rules-board { width: min(100%, 540px); } .rules-paper { padding: 22px 15px 18px 35px; } .rules-body { grid-template-columns: 1fr; gap: 12px; } .rules-holes { left: 7px; } .rules-holes i { width: 15px; height: 15px; } .rules-holly { width: 55px; left: 10px; } .rules-demo-grid { max-width: 175px; } .rules-decor { display: none; } .rules-paper h2 { margin-bottom: 20px; } }
 @media (prefers-reduced-motion: reduce) { .rules-overlay, .rules-overlay * { animation: none !important; transition: none !important; } }

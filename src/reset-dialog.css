@@ -17,11 +17,11 @@
     border: 0; border-radius: 50%;
     background: #b92132; color: #fff5dd; font-size: 23px;
 }
-.reset-kicker { display: block; font-size: 10px; font-weight: 900; letter-spacing: .19em; color: #28543e; }
+.reset-kicker { display: block; font-size: clamp(17px, 2.8vw, 24px); font-weight: 700; color: #28543e; }
 .reset-holly { margin: 8px auto 0; font-size: 26px; color: #c69c48; }
-.reset-paper h2 { margin: 4px 0 25px; font-size: clamp(35px, 6vw, 58px); font-weight: 900; line-height: .95; letter-spacing: -.05em; }
-.reset-paper h2 em { display: block; font: italic clamp(30px, 5vw, 48px)/1 'Snell Roundhand', 'Brush Script MT', Georgia, cursive; color: #20241e; transform: rotate(-5deg); letter-spacing: normal; }
-.reset-paper .reset-note { margin: 0 auto 22px; padding: 12px; border-radius: 8px; background: #fff1ad; color: #3b3426; font-size: 16px; line-height: 1.5; }
+.reset-paper h2 { margin: 4px 0 25px; font-size: clamp(35px, 6vw, 58px); font-weight: 700; line-height: 1; }
+.reset-paper h2 em { display: block; font: italic clamp(30px, 5vw, 48px)/1 var(--font-script); color: #20241e; transform: rotate(-5deg); letter-spacing: normal; }
+.reset-paper .reset-note { margin: 0 auto 22px; padding: 12px; border-radius: 8px; background: #fff1ad; color: #3b3426; font: 16px/1.5 var(--font-sans); }
 .reset-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .reset-actions button { padding: 12px 16px; transition: transform .2s, filter .2s; }
 .reset-actions button:first-child { background: #28543e; color: #fff5d8; border: 2px solid #cfa44e; }

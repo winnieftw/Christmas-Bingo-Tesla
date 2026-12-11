@@ -14,7 +14,7 @@
 .christmas-stage .home .marquee { transition: opacity 330ms ease, scale 420ms ease, top var(--stage-motion); scale: 1; }
 .christmas-stage .stage-game { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; padding: 0 7.5vw 4.8vh; z-index: 2; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 280ms ease, visibility 0s linear 300ms; }
 .christmas-stage .stage-game .toolbar { flex: none; margin: 5px 0 9px; }
-.christmas-stage .stage-game .toolbar button { padding: 6px 12px; font-size: 12px; }
+.christmas-stage .stage-game .toolbar button { padding: 6px 12px; }
 .christmas-stage .slot-stage { width: min(100%, 1150px); gap: clamp(15px, 3vw, 48px); }
 .christmas-stage .slot-left { translate: 18% 5%; scale: .8; opacity: 0; transition: translate var(--stage-motion), scale var(--stage-motion), opacity 320ms ease; }
 .christmas-stage .slot-history { translate: 35px 0; opacity: 0; transition: translate var(--stage-motion), opacity 350ms ease; }
@@ -34,8 +34,8 @@
 /* Compact the cabinet to reserve room for controls and the persistent heading. */
 .christmas-stage .slot-cabinet { padding: clamp(10px, 1.8vh, 22px); max-width: 520px; }
 .christmas-stage .slot-window { height: clamp(100px, 23vh, 270px); }
-.christmas-stage .slot-icon { font-size: clamp(45px, 10vh, 110px); }
-.christmas-stage .slot-crown strong { font-size: clamp(19px, 3.5vh, 36px); }
+.christmas-stage .slot-icon { font-size: clamp(40px, 8.5vh, 100px); }
+.christmas-stage .slot-crown strong { font-size: clamp(28px, 5vh, 54px); }
 .christmas-stage .slot-counter { margin-top: 12px; }
 .christmas-stage .slot-history-heading { padding: 10px; }
 .christmas-stage .slot-history-grid { overscroll-behavior: contain; }
@@ -45,6 +45,9 @@
 .christmas-stage.is-playing .home .gift-art { pointer-events: auto; }
 @media (max-height: 650px) and (min-width: 761px) {
   .christmas-stage .slot-window { height: clamp(85px, 20vh, 160px); }
+  .christmas-stage .slot-item { gap: 3px; padding-block: 4px; }
+  .christmas-stage .slot-icon { font-size: clamp(34px, 7.5vh, 48px); }
+  .christmas-stage .slot-item strong { font-size: clamp(19px, 3.6vh, 25px); }
   .christmas-stage .slot-crown, .christmas-stage .slot-base { margin-bottom: 4px; margin-top: 3px; }
   .christmas-stage .slot-frame { padding: 7px; }
   .christmas-stage .slot-pull { padding: 6px; margin: 6px 0 3px; }
@@ -61,6 +64,9 @@
   .christmas-stage.is-playing .gift-art { width: 28vw; }
   .christmas-stage .slot-stage { gap: 18px; }
   .christmas-stage .slot-window { height: 180px; }
+  .christmas-stage .slot-crown strong { font-size: clamp(28px, 8vw, 42px); }
+  .christmas-stage .slot-icon { font-size: clamp(44px, 7.5vh, 64px); }
+  .christmas-stage .slot-item strong { font-size: clamp(22px, 7vw, 32px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .christmas-stage *, .christmas-stage *::before, .christmas-stage *::after { transition: none !important; }

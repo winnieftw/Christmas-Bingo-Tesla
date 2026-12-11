@@ -14,8 +14,7 @@
     background: linear-gradient(155deg, var(--ticket-top), var(--ticket-bottom));
     color: #fff2ce;
     box-shadow: inset 0 0 0 2px #ffffff12, 0 3px 0 var(--ticket-shadow), 0 5px 9px #38261620;
-    font: 700 12px/1.2 Arial, sans-serif;
-    letter-spacing: .035em;
+    font: 700 clamp(16px, 2.15vw, 25px)/1.1 var(--font-script);
     transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
 }
 .christmas-stage .holiday-control svg { width: 17px; height: 17px; flex: none; color: #f3d58d; }
@@ -61,7 +60,7 @@
     --ticket-bottom: #173b30;
     --ticket-shadow: #102e26;
 
-    font-size: 13px;
+    font-size: clamp(18px, 2vw, 24px);
     padding: 8px 16px;
     min-height: 36px;
 }

@@ -59,7 +59,7 @@ export default function HowToPlay({ onClose, onPlay, inGame }) {
                     </svg>
                     <button className="rules-close" aria-label="Close instructions" onClick={() => dismiss()}>×</button>
                     <div className="rules-holes" aria-hidden="true"><i/><i/><i/></div>
-                    <h2 id="rules-title">HOW <em>to play</em></h2>
+                    <h2 id="rules-title">How <em>to play</em></h2>
                     <div className="rules-body">
                         <div className="rules-steps">
                             <p style={{'--step':0}}><span>1</span><strong>Get your 4×4 card. The organizer pulls the lever to reveal a Christmas item.</strong></p>
@@ -68,7 +68,7 @@ export default function HowToPlay({ onClose, onPlay, inGame }) {
                             <p className="rules-verification" style={{'--step':3}}>The organizer checks your card ID and all four squares against the called items. Multiple valid winners can tie.</p>
                         </div>
                         <div className="rules-demo">
-                            <div className="rules-demo-kicker">FOUR IN A ROW</div>
+                            <div className="rules-demo-kicker">Four in a Row</div>
                             <div className="rules-demo-grid" key={pattern} aria-label={`${patterns[pattern].name} winning pattern`}>
                                 {icons.map((icon,i) => <div key={i} className={patterns[pattern].cells.includes(i) ? 'rules-cell marked' : 'rules-cell'} style={{'--mark':patterns[pattern].cells.indexOf(i)}}>{icon}{patterns[pattern].cells.includes(i) && <span aria-hidden="true">✓</span>}</div>)}
                             </div>
