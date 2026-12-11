@@ -9,6 +9,7 @@ import "./reset-dialog.css";
 import "./control-polish.css";
 import Celebration from "./components/Celebration.jsx";
 import sponsorLogos from "./images/sponsers.png";
+import backgroundMusic from "./music/wish-background.mp3";
 const KEY = "tesla-bingo-v1";
 function load() {
     try {
@@ -306,6 +307,7 @@ function App() {
         [reel, setReel] = useState([]),
         [celebrate, setCelebrate] = useState(null),
         [sound, setSound] = useState(false),
+        [musicPlaying, setMusicPlaying] = useState(false),
         [warning, setWarning] = useState("");
     const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
     useEffect(() => {
@@ -316,6 +318,7 @@ function App() {
     const lock = useRef(false),
         timer = useRef(null),
         audio = useRef(null),
+        music = useRef(null),
         history = useRef(called);
     const last = items[called.at(-1)],
         current = last,
@@ -392,6 +395,18 @@ function App() {
         setCelebrate(0);
         setModal("");
     }
+    async function toggleMusic() {
+        const track = music.current;
+        if (!track.paused) {
+            track.pause();
+            return;
+        }
+        try {
+            await track.play();
+        } catch (error) {
+            if (error.name !== "AbortError") setWarning("Background music could not be played.");
+        }
+    }
     async function fullscreen() {
         try {
             if (document.fullscreenElement) await document.exitFullscreen();
@@ -412,11 +427,31 @@ function App() {
                     width={6187}
                     height={1261}
                 />
-                <button className="holiday-control control-fullscreen" onClick={fullscreen}>
-                    <ControlIcon name={isFullscreen ? "shrink" : "expand"} />
-                    <span>{isFullscreen ? "Exit full screen" : "Full screen"}</span>
-                </button>
+                <div className="header-controls">
+                    <button
+                        className="holiday-control control-music"
+                        aria-label="Background music"
+                        aria-pressed={musicPlaying}
+                        onClick={toggleMusic}
+                    >
+                        <ControlIcon name={musicPlaying ? "sound" : "mute"} />
+                        <span>{musicPlaying ? "Music on" : "Music off"}</span>
+                    </button>
+                    <button className="holiday-control control-fullscreen" onClick={fullscreen}>
+                        <ControlIcon name={isFullscreen ? "shrink" : "expand"} />
+                        <span>{isFullscreen ? "Exit full screen" : "Full screen"}</span>
+                    </button>
+                </div>
             </header>
+            <audio
+                ref={music}
+                src={backgroundMusic}
+                preload="none"
+                loop
+                onPlay={() => setMusicPlaying(true)}
+                onPause={() => setMusicPlaying(false)}
+                onError={() => setMusicPlaying(false)}
+            />
             <div className="title-group">
                 <h1>CHRISTMAS</h1>
                 <div className="script">Bingo</div>
