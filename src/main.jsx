@@ -445,7 +445,7 @@ function App() {
                         </div>
                         <div className="marquee-inner">
                             <span className="marquee-kicker">
-                                ✦ Let the Holiday Magic Begin ✦
+                                ✦ Let The Holiday Magic Begin ✦
                             </span>
                             <button
                                 className="primary"
@@ -555,9 +555,9 @@ function App() {
                         </button>
                         {modal === "reset" ? (
                             <>
-                                <span className="reset-kicker">✦ North Pole Express ✦</span>
+                                <span className="reset-kicker">✦ NORTH POLE EXPRESS ✦</span>
                                 <div className="reset-holly" aria-hidden="true">✦</div>
-                                <h2>New Game<em>Start fresh?</em></h2>
+                                <h2>NEW GAME<em>Start fresh?</em></h2>
                                 <p className="reset-note">All previously called items will be cleared, and all 35 Christmas items will return to the drawing pool.</p>
                                 <div className="reset-actions">
                                     <button onClick={() => setModal("")}>Keep playing</button>
@@ -567,9 +567,9 @@ function App() {
                             </>
                         ) : (
                             <>
-                                <h2 className="winner">Bingo!</h2>
-                                <p className="winner-congratulations">Congratulations! 🎉</p>
-                                <p className="winner-note">
+                                <h2 className="winner">BINGO!</h2>
+                                <p>Congratulations! 🎉</p>
+                                <p>
                                     Verify the winning card before awarding a
                                     prize.
                                 </p>
