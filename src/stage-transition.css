@@ -23,8 +23,8 @@
 .christmas-stage.is-playing .title-group .script { font-size: min(6vw, 6vh, 66px); }
 .christmas-stage.is-playing .tree-art { width: min(13vw, 21vh); }
 .christmas-stage.is-playing .gift-art { width: min(14vw, 20vh); }
-.christmas-stage.is-playing .home .clipboard { top: 24%; left: -2%; width: clamp(65px, 7vw, 110px); z-index: 4; }
-.christmas-stage.is-playing .clip-paper { font-size: clamp(14px, 1.5vw, 24px); min-height: 0; }
+.christmas-stage.is-playing .home .clipboard { top: 20%; left: -2%; width: clamp(65px, 8.5vw, 132px); z-index: 4; }
+.christmas-stage.is-playing .clip-paper { font-size: clamp(16px, 1.8vw, 29px); min-height: 0; }
 .christmas-stage.is-playing .clip-hint { display: none; }
 .christmas-stage.is-playing .home .marquee { opacity: 0; scale: .65; pointer-events: none; top: 45%; }
 .christmas-stage.is-playing .stage-game { opacity: 1; visibility: visible; pointer-events: none; transition: opacity 350ms 180ms ease, visibility 0s; }

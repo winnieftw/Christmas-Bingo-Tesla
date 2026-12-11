@@ -8,7 +8,7 @@ const patterns = [
 ];
 const icons = ['🎅','🎄','❄️','🦌','⛄','🎁','🍬','🔔','⭐','🧦','🍪','🧝','🛷','🧤','🧣','☕'];
 
-export default function HowToPlay({ onClose, onPlay, inGame }) {
+export default function HowToPlay({ onClose, onPlay, onPlayRequest, inGame }) {
     const [pattern, setPattern] = useState(0);
     const [closing, setClosing] = useState(false);
     const dialog = useRef(null);
@@ -19,6 +19,7 @@ export default function HowToPlay({ onClose, onPlay, inGame }) {
     function dismiss(play = false) {
         if (closingRef.current) return;
         closingRef.current = true;
+        if (play && !inGame) onPlayRequest();
         setClosing(true);
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         closeTimer.current = setTimeout(() => {

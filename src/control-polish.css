@@ -29,7 +29,14 @@
 .christmas-stage .stage-game .toolbar { gap: 10px; }
 .christmas-stage .stage-game .toolbar .holiday-control { padding: 6px 15px; }
 .christmas-stage .holiday-control.mobile-rules { display: none; }
-@media (max-width: 760px) { .christmas-stage .holiday-control.mobile-rules { display: inline-flex; } }
+@media (max-width: 760px) {
+    .christmas-stage .stage-game .toolbar .mobile-rules {
+        display: inline-flex;
+        min-height: 42px;
+        padding-inline: 18px;
+        font-size: 19px;
+    }
+}
 
 /* Both corner gift clusters are interactive; leave the tree itself decorative. */
 .christmas-stage .tree-art { pointer-events: none; }

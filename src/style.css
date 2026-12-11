@@ -556,8 +556,8 @@ aside li {
 .home-screen .clipboard {
     position: absolute;
     left: 4%;
-    top: 26%;
-    width: clamp(96px, 17vw, 220px);
+    top: 5%;
+    width: clamp(110px, 20vw, 270px);
     aspect-ratio: 1.25;
     background: repeating-linear-gradient(90deg, #b82034aa 0 10px, transparent 10px 20px), repeating-linear-gradient(0deg, #b82034aa 0 10px, #f6e8d7 10px 20px);
     border: 0;
@@ -580,7 +580,7 @@ aside li {
     height: 100%;
     min-height: 70px;
     background: #f7eddb;
-    font: italic clamp(19px, 3vw, 43px)/1.05 var(--font-script);
+    font: italic clamp(23px, 3.6vw, 50px)/1.05 var(--font-script);
     color: #171915;
     border: 1px solid #d9c7a9
 }
@@ -833,9 +833,9 @@ aside li {
     }
 
     .home-screen .clipboard {
-        top: 4%;
+        top: 0;
         left: 5%;
-        width: 29vw;
+        width: 34vw;
         z-index: 3
     }
 

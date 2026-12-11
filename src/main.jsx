@@ -319,6 +319,7 @@ function App() {
         timer = useRef(null),
         audio = useRef(null),
         music = useRef(null),
+        musicEnabled = useRef(true),
         history = useRef(called);
     const last = items[called.at(-1)],
         current = last,
@@ -395,17 +396,20 @@ function App() {
         setCelebrate(0);
         setModal("");
     }
-    async function toggleMusic() {
+    async function playMusic() {
         const track = music.current;
-        if (!track.paused) {
-            track.pause();
-            return;
-        }
+        if (!musicEnabled.current || !track.paused) return;
         try {
             await track.play();
         } catch (error) {
             if (error.name !== "AbortError") setWarning("Background music could not be played.");
         }
+    }
+    function toggleMusic() {
+        const track = music.current;
+        musicEnabled.current = track.paused;
+        if (musicEnabled.current) playMusic();
+        else track.pause();
     }
     async function fullscreen() {
         try {
@@ -493,7 +497,10 @@ function App() {
                                 className="primary"
                                 disabled={screen === "game"}
                                 tabIndex={screen === "game" ? -1 : 0}
-                                onClick={() => setScreen("game")}
+                                onClick={() => {
+                                    playMusic();
+                                    setScreen("game");
+                                }}
                             >
                                 {called.length ? "Resume Game" : "Start Game"}
                             </button>
@@ -569,6 +576,7 @@ function App() {
                 <HowToPlay
                     inGame={screen === "game"}
                     onClose={() => setModal("")}
+                    onPlayRequest={playMusic}
                     onPlay={() => { setModal(""); setScreen("game"); }}
                 />
             )}
