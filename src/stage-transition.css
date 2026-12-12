@@ -1,76 +1,320 @@
 /* Phase 4.1 — a persistent Christmas stage. Load after the component styles. */
-.christmas-stage { --stage-motion: 720ms cubic-bezier(.22,.8,.22,1); }
-.christmas-stage > .snow { z-index: 0; }
-.christmas-stage > .title-group { transition: margin-top var(--stage-motion); }
-.christmas-stage h1 { transition: font-size var(--stage-motion); }
-.christmas-stage .title-group .script { transition: font-size var(--stage-motion); }
-.christmas-stage .stage-body { position: relative; flex: 1; min-height: 0; }
-.christmas-stage .stage-body > .home { position: absolute; inset: 0; pointer-events: none; }
-.christmas-stage .home .clipboard, .christmas-stage .home .marquee { pointer-events: auto; }
+.christmas-stage {
+  --stage-motion: 720ms cubic-bezier(.22, .8, .22, 1);
+}
+
+.christmas-stage>.snow {
+  z-index: 0;
+}
+
+.christmas-stage>.title-group {
+  transition: margin-top var(--stage-motion);
+}
+
+.christmas-stage h1 {
+  transition: font-size var(--stage-motion);
+}
+
+.christmas-stage .title-group .script {
+  transition: font-size var(--stage-motion);
+}
+
+.christmas-stage .stage-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.christmas-stage .stage-body>.home {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.christmas-stage .home .clipboard,
+.christmas-stage .home .marquee {
+  pointer-events: auto;
+}
+
 /* Individual scale/translate properties coexist with the existing entrance animations. */
-.christmas-stage .tree-art, .christmas-stage .gift-art { transform-origin: bottom right; transition: width var(--stage-motion); }
-.christmas-stage .gift-art { transform-origin: bottom left; }
-.christmas-stage .home .clipboard { transition: top var(--stage-motion), left var(--stage-motion), width var(--stage-motion), transform .25s; }
-.christmas-stage .home .marquee { transition: opacity 330ms ease, scale 420ms ease, top var(--stage-motion); scale: 1; }
-.christmas-stage .stage-game { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; padding: 0 7.5vw 4.8vh; z-index: 2; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 280ms ease, visibility 0s linear 300ms; }
-.christmas-stage .stage-game .toolbar { flex: none; margin: 5px 0 9px; }
-.christmas-stage .stage-game .toolbar button { padding: 6px 12px; }
-.christmas-stage .slot-stage { width: min(100%, 1150px); gap: clamp(15px, 3vw, 48px); }
-.christmas-stage .slot-left { translate: 18% 5%; scale: .8; opacity: 0; transition: translate var(--stage-motion), scale var(--stage-motion), opacity 320ms ease; }
-.christmas-stage .slot-history { translate: 35px 0; opacity: 0; transition: translate var(--stage-motion), opacity 350ms ease; }
-.christmas-stage.is-playing > .title-group { margin-top: 3px; }
-.christmas-stage.is-playing h1 { font-size: min(7vw, 8.5vh, 92px); }
-.christmas-stage.is-playing .title-group .script { font-size: min(6vw, 6vh, 66px); }
-.christmas-stage.is-playing .tree-art { width: min(13vw, 21vh); }
-.christmas-stage.is-playing .gift-art { width: min(14vw, 20vh); }
-.christmas-stage.is-playing .home .clipboard { top: 20%; left: -2%; width: clamp(65px, 8.5vw, 132px); z-index: 4; }
-.christmas-stage.is-playing .clip-paper { font-size: clamp(16px, 1.8vw, 29px); min-height: 0; }
-.christmas-stage.is-playing .clip-hint { display: none; }
-.christmas-stage.is-playing .home .marquee { opacity: 0; scale: .65; pointer-events: none; top: 45%; }
-.christmas-stage.is-playing .stage-game { opacity: 1; visibility: visible; pointer-events: none; transition: opacity 350ms 180ms ease, visibility 0s; }
-.christmas-stage.is-playing .stage-game .toolbar, .christmas-stage.is-playing .slot-left, .christmas-stage.is-playing .slot-history { pointer-events: auto; }
-.christmas-stage.is-playing .slot-left { translate: 0 0; scale: 1; opacity: 1; transition-delay: 180ms; }
-.christmas-stage.is-playing .slot-history { translate: 0 0; opacity: 1; transition-delay: 330ms; }
+.christmas-stage .tree-art,
+.christmas-stage .gift-art {
+  transform-origin: bottom right;
+  transition: width var(--stage-motion);
+}
+
+.christmas-stage .gift-art {
+  transform-origin: bottom left;
+}
+
+.christmas-stage .home .clipboard {
+  transition: top var(--stage-motion), left var(--stage-motion), width var(--stage-motion), transform .25s;
+}
+
+.christmas-stage .home .marquee {
+  transition: opacity 330ms ease, scale 420ms ease, top var(--stage-motion);
+  scale: 1;
+}
+
+.christmas-stage .stage-game {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 7.5vw 4.8vh;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 280ms ease, visibility 0s linear 300ms;
+}
+
+.christmas-stage .stage-game .toolbar {
+  flex: none;
+  margin: 5px 0 9px;
+}
+
+.christmas-stage .stage-game .toolbar button {
+  padding: 6px 12px;
+}
+
+.christmas-stage .slot-stage {
+  width: min(100%, 1150px);
+  gap: clamp(15px, 3vw, 48px);
+}
+
+.christmas-stage .slot-left {
+  translate: 18% 5%;
+  scale: .8;
+  opacity: 0;
+  transition: translate var(--stage-motion), scale var(--stage-motion), opacity 320ms ease;
+}
+
+.christmas-stage .slot-history {
+  translate: 35px 0;
+  opacity: 0;
+  transition: translate var(--stage-motion), opacity 350ms ease;
+}
+
+.christmas-stage.is-playing>.title-group {
+  margin-top: 3px;
+}
+
+.christmas-stage.is-playing h1 {
+  font-size: min(7vw, 8.5vh, 92px);
+}
+
+.christmas-stage.is-playing .title-group .script {
+  font-size: min(6vw, 6vh, 66px);
+}
+
+.christmas-stage.is-playing .tree-art {
+  width: min(13vw, 21vh);
+}
+
+.christmas-stage.is-playing .gift-art {
+  width: min(14vw, 20vh);
+}
+
+.christmas-stage.is-playing .home .clipboard {
+  top: 20%;
+  left: -2%;
+  width: clamp(65px, 8vw, 124px);
+  z-index: 4;
+}
+
+.christmas-stage.is-playing .clip-paper {
+  font-size: clamp(16px, 1.7vw, 27px);
+  min-height: 0;
+}
+
+.christmas-stage.is-playing .clip-hint {
+  display: none;
+}
+
+.christmas-stage.is-playing .home .marquee {
+  opacity: 0;
+  scale: .65;
+  pointer-events: none;
+  top: 45%;
+}
+
+.christmas-stage.is-playing .stage-game {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  transition: opacity 350ms 180ms ease, visibility 0s;
+}
+
+.christmas-stage.is-playing .stage-game .toolbar,
+.christmas-stage.is-playing .slot-left,
+.christmas-stage.is-playing .slot-history {
+  pointer-events: auto;
+}
+
+.christmas-stage.is-playing .slot-left {
+  translate: 0 0;
+  scale: 1;
+  opacity: 1;
+  transition-delay: 180ms;
+}
+
+.christmas-stage.is-playing .slot-history {
+  translate: 0 0;
+  opacity: 1;
+  transition-delay: 330ms;
+}
+
 /* Compact the cabinet to reserve room for controls and the persistent heading. */
-.christmas-stage .slot-cabinet { padding: clamp(10px, 1.8vh, 22px); max-width: 520px; }
-.christmas-stage .slot-window { height: clamp(100px, 23vh, 270px); }
-.christmas-stage .slot-icon { font-size: clamp(40px, 8.5vh, 100px); }
-.christmas-stage .slot-crown strong { font-size: clamp(28px, 5vh, 54px); }
-.christmas-stage .slot-counter { margin-top: 12px; }
-.christmas-stage .slot-history-heading { padding: 10px; }
-.christmas-stage .slot-history-grid { overscroll-behavior: contain; }
+.christmas-stage .slot-cabinet {
+  padding: clamp(10px, 1.8vh, 22px);
+  max-width: 520px;
+}
+
+.christmas-stage .slot-window {
+  height: clamp(100px, 23vh, 270px);
+}
+
+.christmas-stage .slot-icon {
+  font-size: clamp(40px, 8.5vh, 100px);
+}
+
+.christmas-stage .slot-crown strong {
+  font-size: clamp(28px, 5vh, 54px);
+}
+
+.christmas-stage .slot-counter {
+  margin-top: 12px;
+}
+
+.christmas-stage .slot-history-heading {
+  padding: 10px;
+}
+
+.christmas-stage .slot-history-grid {
+  overscroll-behavior: contain;
+}
+
 /* Keep the compact clipboard clickable outside the game content. */
-.christmas-stage.is-playing .home { z-index: 3; }
-.christmas-stage.is-playing .home .holiday-decor { pointer-events: none; }
-.christmas-stage.is-playing .home .gift-art { pointer-events: auto; }
+.christmas-stage.is-playing .home {
+  z-index: 3;
+}
+
+.christmas-stage.is-playing .home .holiday-decor {
+  pointer-events: none;
+}
+
+.christmas-stage.is-playing .home .gift-art {
+  pointer-events: auto;
+}
+
 @media (max-height: 650px) and (min-width: 761px) {
-  .christmas-stage .slot-window { height: clamp(85px, 20vh, 160px); }
-  .christmas-stage .slot-item { gap: 3px; padding-block: 4px; }
-  .christmas-stage .slot-icon { font-size: clamp(34px, 7.5vh, 48px); }
-  .christmas-stage .slot-item strong { font-size: clamp(19px, 3.6vh, 25px); }
-  .christmas-stage .slot-crown, .christmas-stage .slot-base { margin-bottom: 4px; margin-top: 3px; }
-  .christmas-stage .slot-frame { padding: 7px; }
-  .christmas-stage .slot-pull { padding: 6px; margin: 6px 0 3px; }
-  .christmas-stage .slot-counter { margin-top: 8px; }
+  .christmas-stage .slot-window {
+    height: clamp(85px, 20vh, 160px);
+  }
+
+  .christmas-stage .slot-item {
+    gap: 3px;
+    padding-block: 4px;
+  }
+
+  .christmas-stage .slot-icon {
+    font-size: clamp(34px, 7.5vh, 48px);
+  }
+
+  .christmas-stage .slot-item strong {
+    font-size: clamp(19px, 3.6vh, 25px);
+  }
+
+  .christmas-stage .slot-crown,
+  .christmas-stage .slot-base {
+    margin-bottom: 4px;
+    margin-top: 3px;
+  }
+
+  .christmas-stage .slot-frame {
+    padding: 7px;
+  }
+
+  .christmas-stage .slot-pull {
+    padding: 6px;
+    margin: 6px 0 3px;
+  }
+
+  .christmas-stage .slot-counter {
+    margin-top: 8px;
+  }
 }
+
 @media (max-width: 760px) {
-  .christmas-stage.is-playing { height: auto; min-height: 100svh; }
-  .christmas-stage.is-playing .stage-body { min-height: 0; }
-  .christmas-stage.is-playing .stage-game { position: relative; inset: auto; padding: 0 2vw 16vh; }
-  .christmas-stage.is-playing .home .clipboard { visibility: hidden; }
-  .christmas-stage.is-playing h1 { font-size: 11vw; }
-  .christmas-stage.is-playing .title-group .script { font-size: 10vw; }
-  .christmas-stage.is-playing .tree-art { width: 24vw; }
-  .christmas-stage.is-playing .gift-art { width: 28vw; }
-  .christmas-stage .slot-stage { gap: 18px; }
-  .christmas-stage .slot-window { height: 180px; }
-  .christmas-stage .slot-crown strong { font-size: clamp(28px, 8vw, 42px); }
-  .christmas-stage .slot-icon { font-size: clamp(44px, 7.5vh, 64px); }
-  .christmas-stage .slot-item strong { font-size: clamp(22px, 7vw, 32px); }
+  .christmas-stage.is-playing {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .christmas-stage.is-playing .stage-body {
+    min-height: 0;
+  }
+
+  .christmas-stage.is-playing .stage-game {
+    position: relative;
+    inset: auto;
+    padding: 0 2vw 16vh;
+  }
+
+  .christmas-stage.is-playing .home .clipboard {
+    visibility: hidden;
+  }
+
+  .christmas-stage.is-playing h1 {
+    font-size: 11vw;
+  }
+
+  .christmas-stage.is-playing .title-group .script {
+    font-size: 10vw;
+  }
+
+  .christmas-stage.is-playing .tree-art {
+    width: 24vw;
+  }
+
+  .christmas-stage.is-playing .gift-art {
+    width: 28vw;
+  }
+
+  .christmas-stage .slot-stage {
+    gap: 18px;
+  }
+
+  .christmas-stage .slot-window {
+    height: 180px;
+  }
+
+  .christmas-stage .slot-crown strong {
+    font-size: clamp(28px, 8vw, 42px);
+  }
+
+  .christmas-stage .slot-icon {
+    font-size: clamp(44px, 7.5vh, 64px);
+  }
+
+  .christmas-stage .slot-item strong {
+    font-size: clamp(22px, 7vw, 32px);
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .christmas-stage *, .christmas-stage *::before, .christmas-stage *::after { transition: none !important; }
+
+  .christmas-stage *,
+  .christmas-stage *::before,
+  .christmas-stage *::after {
+    transition: none !important;
+  }
 }
+
 /* Release the original entrance animation's opacity after it finishes so the
    state transition can fade the marquee out and back in. */
-.christmas-stage .home .marquee { animation-fill-mode: backwards; }
+.christmas-stage .home .marquee {
+  animation-fill-mode: backwards;
+}
