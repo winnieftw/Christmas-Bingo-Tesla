@@ -435,6 +435,15 @@ function App() {
                 />
                 <div className="header-controls">
                     <button
+                        className="holiday-control control-home"
+                        aria-label="Home"
+                        disabled={busy}
+                        inert={screen !== "game"}
+                        onClick={() => setScreen("home")}
+                    >
+                        <ControlIcon name="home" />
+                    </button>
+                    <button
                         className="holiday-control control-music"
                         aria-label="Background music"
                         aria-pressed={musicPlaying}
@@ -522,36 +531,28 @@ function App() {
                         controls={
                             <div className="toolbar slot-toolbar">
                                 <button
-                                    className="holiday-control control-home"
-                                    disabled={busy}
-                                    onClick={() => setScreen("home")}
-                                >
-                                    <ControlIcon name="home" />
-                                    <span>Home</span>
-                                </button>
-
-                                <button
                                     className="mobile-rules holiday-control control-home"
                                     onClick={() => setModal("rules")}
                                     disabled={busy}
                                 >
                                     How to play
                                 </button>
-
-                                <button
-                                    className={`holiday-control control-sound ${
-                                        sound ? "sound-active" : ""
-                                    }`}
-                                    aria-pressed={sound}
-                                    onClick={() => {
-                                        if (sound) applause.current.pause();
-                                        setSound(!sound);
-                                    }}
-                                >
-                                    <ControlIcon name={sound ? "sound" : "mute"} />
-                                    <span>{sound ? "Sound on" : "Sound off"}</span>
-                                </button>
                             </div>
+                        }
+                        soundControl={
+                            <button
+                                className={`holiday-control control-sound ${
+                                    sound ? "sound-active" : ""
+                                }`}
+                                aria-pressed={sound}
+                                onClick={() => {
+                                    if (sound) applause.current.pause();
+                                    setSound(!sound);
+                                }}
+                            >
+                                <ControlIcon name={sound ? "sound" : "mute"} />
+                                <span>{sound ? "Sound on" : "Sound off"}</span>
+                            </button>
                         }
                         current={current}
                         reel={reel}

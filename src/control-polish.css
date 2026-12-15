@@ -66,6 +66,19 @@
     outline-offset: 4px;
 }
 
+@media (max-width: 600px) {
+    .christmas-stage .header-controls .holiday-control {
+        gap: 5px;
+        padding-inline: 8px;
+        font-size: clamp(13px, 4vw, 16px);
+    }
+
+    .christmas-stage .header-controls .holiday-control svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
 .christmas-stage .stage-game .toolbar {
     gap: 10px;
 }
@@ -131,9 +144,9 @@
     }
 }
 
-/* Position controls directly above the slot machine */
+/* The rules shortcut above the cabinet is only needed on smaller screens. */
 .christmas-stage .stage-game .slot-toolbar {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
@@ -162,15 +175,32 @@
     gap: 12px;
 }
 
-.christmas-stage .slot-actions .slot-bingo {
+.christmas-stage .slot-actions .slot-bingo,
+.christmas-stage .slot-actions .control-sound {
     min-height: 36px;
 }
 
 /* Mobile layout */
 @media (max-width: 760px) {
     .christmas-stage .stage-game .slot-toolbar {
-        justify-content: center;
-        flex-wrap: wrap;
+        display: flex;
         margin-bottom: 12px;
+    }
+
+    .christmas-stage .slot-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .christmas-stage .slot-actions :is(.holiday-control, .slot-bingo) {
+        gap: 4px;
+        padding-inline: 5px;
+        font-size: clamp(14px, 3.7vw, 18px);
+    }
+
+    .christmas-stage .slot-actions .holiday-control svg {
+        width: 13px;
+        height: 13px;
     }
 }
