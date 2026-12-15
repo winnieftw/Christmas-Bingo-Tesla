@@ -478,6 +478,41 @@ aside li {
     gap: 8px
 }
 
+.home-screen .header-controls .control-home {
+    --home-flight-time: 720ms;
+    --home-flight-easing: cubic-bezier(.4, 0, .7, .55);
+    --home-flight-x: clamp(-280px, -18vw, -40px);
+    --home-flight-y: clamp(90px, 25vh, 230px);
+    translate: var(--home-flight-x) var(--home-flight-y);
+    rotate: -12deg;
+    scale: .55;
+    opacity: 0;
+    visibility: hidden;
+    transition: translate var(--home-flight-time) var(--home-flight-easing),
+        rotate var(--home-flight-time) var(--home-flight-easing),
+        scale var(--home-flight-time) var(--home-flight-easing),
+        opacity var(--home-flight-time) ease,
+        visibility 0s linear var(--home-flight-time),
+        transform .18s ease, filter .18s ease, box-shadow .18s ease
+}
+
+.home-screen.is-playing .header-controls .control-home {
+    --home-flight-time: 850ms;
+    --home-flight-easing: cubic-bezier(.24, .72, .3, 1.16);
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s
+}
+
+@media (max-width: 760px) {
+    html {
+        scrollbar-gutter: stable
+    }
+}
+
 .home-screen .title-group {
     position: relative;
     z-index: 2;
@@ -1097,6 +1132,10 @@ aside li {
     .home-screen header .header-controls {
         grid-column: 1;
         grid-row: 1
+    }
+
+    .home-screen .header-controls .control-home {
+        --home-flight-x: clamp(26px, 8vw, 48px)
     }
 
     .sponsor-logos {

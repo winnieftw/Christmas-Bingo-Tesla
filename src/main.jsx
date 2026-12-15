@@ -10,6 +10,7 @@ import "./control-polish.css";
 import Celebration from "./components/Celebration.jsx";
 import sponsorLogos from "./images/sponsers.png";
 import backgroundMusic from "./music/wish-background.mp3";
+import bingoApplause from "./sound-fx/Audience-Clapping-Sound-Effects.mp4";
 const KEY = "tesla-bingo-v1";
 function load() {
     try {
@@ -319,6 +320,7 @@ function App() {
         timer = useRef(null),
         audio = useRef(null),
         music = useRef(null),
+        applause = useRef(null),
         musicEnabled = useRef(true),
         history = useRef(called);
     const last = items[called.at(-1)],
@@ -433,6 +435,15 @@ function App() {
                 />
                 <div className="header-controls">
                     <button
+                        className="holiday-control control-home"
+                        aria-label="Home"
+                        disabled={busy}
+                        inert={screen !== "game"}
+                        onClick={() => setScreen("home")}
+                    >
+                        <ControlIcon name="home" />
+                    </button>
+                    <button
                         className="holiday-control control-music"
                         aria-label="Background music"
                         aria-pressed={musicPlaying}
@@ -456,6 +467,7 @@ function App() {
                 onPause={() => setMusicPlaying(false)}
                 onError={() => setMusicPlaying(false)}
             />
+            <audio ref={applause} src={bingoApplause} preload="none" />
             <div className="title-group">
                 <h1>CHRISTMAS</h1>
                 <div className="script">Bingo</div>
@@ -519,33 +531,28 @@ function App() {
                         controls={
                             <div className="toolbar slot-toolbar">
                                 <button
-                                    className="holiday-control control-home"
-                                    disabled={busy}
-                                    onClick={() => setScreen("home")}
-                                >
-                                    <ControlIcon name="home" />
-                                    <span>Home</span>
-                                </button>
-
-                                <button
                                     className="mobile-rules holiday-control control-home"
                                     onClick={() => setModal("rules")}
                                     disabled={busy}
                                 >
                                     How to play
                                 </button>
-
-                                <button
-                                    className={`holiday-control control-sound ${
-                                        sound ? "sound-active" : ""
-                                    }`}
-                                    aria-pressed={sound}
-                                    onClick={() => setSound(v => !v)}
-                                >
-                                    <ControlIcon name={sound ? "sound" : "mute"} />
-                                    <span>{sound ? "Sound on" : "Sound off"}</span>
-                                </button>
                             </div>
+                        }
+                        soundControl={
+                            <button
+                                className={`holiday-control control-sound ${
+                                    sound ? "sound-active" : ""
+                                }`}
+                                aria-pressed={sound}
+                                onClick={() => {
+                                    if (sound) applause.current.pause();
+                                    setSound(!sound);
+                                }}
+                            >
+                                <ControlIcon name={sound ? "sound" : "mute"} />
+                                <span>{sound ? "Sound on" : "Sound off"}</span>
+                            </button>
                         }
                         current={current}
                         reel={reel}
@@ -555,6 +562,15 @@ function App() {
                         items={items}
                         spin={spin}
                         onBingo={() => {
+                            if (sound) {
+                                const clip = applause.current;
+                                clip.currentTime = 0;
+                                clip.play().catch(error => {
+                                    if (error.name !== "AbortError") {
+                                        setWarning("Bingo applause could not be played.");
+                                    }
+                                });
+                            }
                             setModal("winner");
                             setCelebrate({
                                 type: "bingo",

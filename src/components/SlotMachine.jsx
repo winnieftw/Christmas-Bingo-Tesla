@@ -12,6 +12,7 @@ export default function SlotMachine({
     onBingo,
     onReset,
     controls,
+    soundControl,
 }) {
     const historyRef = useRef(null);
     useEffect(() => {
@@ -177,6 +178,7 @@ export default function SlotMachine({
                     >
                         ✦ Bingo!
                     </button>
+                    {soundControl}
                     <button
                         className="holiday-control control-reset"
                         disabled={busy}
@@ -200,9 +202,7 @@ export default function SlotMachine({
             </div>
             <aside className="slot-history">
                 <div className="slot-history-heading">
-                    <span>The Host’s Record</span>
                     <h2>Called items</h2>
-                    <p>Check the four winning squares against this list.</p>
                 </div>
                 <div
                     ref={historyRef}
