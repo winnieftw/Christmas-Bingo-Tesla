@@ -10,6 +10,7 @@ import "./control-polish.css";
 import Celebration from "./components/Celebration.jsx";
 import sponsorLogos from "./images/sponsers.png";
 import backgroundMusic from "./music/wish-background.mp3";
+import bingoApplause from "./sound-fx/Audience-Clapping-Sound-Effects.mp4";
 const KEY = "tesla-bingo-v1";
 function load() {
     try {
@@ -319,6 +320,7 @@ function App() {
         timer = useRef(null),
         audio = useRef(null),
         music = useRef(null),
+        applause = useRef(null),
         musicEnabled = useRef(true),
         history = useRef(called);
     const last = items[called.at(-1)],
@@ -456,6 +458,7 @@ function App() {
                 onPause={() => setMusicPlaying(false)}
                 onError={() => setMusicPlaying(false)}
             />
+            <audio ref={applause} src={bingoApplause} preload="none" />
             <div className="title-group">
                 <h1>CHRISTMAS</h1>
                 <div className="script">Bingo</div>
@@ -540,7 +543,10 @@ function App() {
                                         sound ? "sound-active" : ""
                                     }`}
                                     aria-pressed={sound}
-                                    onClick={() => setSound(v => !v)}
+                                    onClick={() => {
+                                        if (sound) applause.current.pause();
+                                        setSound(!sound);
+                                    }}
                                 >
                                     <ControlIcon name={sound ? "sound" : "mute"} />
                                     <span>{sound ? "Sound on" : "Sound off"}</span>
@@ -555,6 +561,15 @@ function App() {
                         items={items}
                         spin={spin}
                         onBingo={() => {
+                            if (sound) {
+                                const clip = applause.current;
+                                clip.currentTime = 0;
+                                clip.play().catch(error => {
+                                    if (error.name !== "AbortError") {
+                                        setWarning("Bingo applause could not be played.");
+                                    }
+                                });
+                            }
                             setModal("winner");
                             setCelebrate({
                                 type: "bingo",
